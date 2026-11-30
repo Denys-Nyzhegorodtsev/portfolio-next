@@ -24,9 +24,10 @@
   --tok-num: #f78c6c;
   --tok-punc: #89ddff;
 
-  --font-display: var(--font-bricolage), 'Avenir Next', system-ui, sans-serif;
-  --font-body: var(--font-geist), 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
+  // families and fallbacks: styles/fonts.ts
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-geist);
+  --font-mono: var(--font-jetbrains);
 
   --step--1: 0.82rem;
   --step-0: 1rem;
