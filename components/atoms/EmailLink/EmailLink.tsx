@@ -9,6 +9,7 @@ export function EmailLink({ email }: EmailLinkProps) {
 
   // if it must wrap (very narrow phones), wrap after the @
   return (
+    // not navigation, so a plain <a> instead of <Link>
     <a className={styles.email} href={`mailto:${email}`}>
       {user}@<wbr />
       {domain}

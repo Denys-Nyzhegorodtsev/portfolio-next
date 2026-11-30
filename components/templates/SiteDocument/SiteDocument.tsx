@@ -17,11 +17,12 @@ export function SiteDocument({ locale, children }: SiteDocumentProps) {
   return (
     // the theme script adds a class to <html> before React hydrates it
     <html lang={LOCALES[locale].language} className={fontVariables} suppressHydrationWarning>
-      {/* eslint-disable-next-line @next/next/no-head-element -- the rule doesn't see that this is a root layout */}
-      <head>
+      <body>
+        {/* Not in <head>: Netlify adds a line break and a comment there. React then can't match
+            the tag, renders the page anew and drops the theme class. Here it still runs before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

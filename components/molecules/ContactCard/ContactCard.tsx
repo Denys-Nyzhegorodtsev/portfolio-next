@@ -1,4 +1,5 @@
 // Libraries
+import Link from 'next/link';
 import { cx } from '@/lib/cx';
 
 // Components
@@ -26,8 +27,8 @@ export function ContactCard({ icon, label, value, href, wide, action }: ContactC
 
   if (!href) return <div className={className}>{content}</div>;
   return (
-    <a className={className} href={href} target="_blank" rel="noopener">
+    <Link className={className} href={href} target="_blank" rel="noopener">
       {content}
-    </a>
+    </Link>
   );
 }
