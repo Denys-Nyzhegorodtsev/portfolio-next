@@ -42,7 +42,6 @@ export const blocks: Record<string, InspectBlock | undefined> = {
     'components/atoms/FrameworkLogo/FrameworkLogo.module.scss',
     'components/atoms/SoonBadge/SoonBadge.tsx',
     'components/atoms/SoonBadge/SoonBadge.module.scss',
-    'hooks/useUrlTail.ts',
     'config/frameworks.ts',
   ] },
   hero: { name: 'HeroSection', files: [
