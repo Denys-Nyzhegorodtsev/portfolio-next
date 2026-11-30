@@ -4,6 +4,6 @@ export const prefersReducedMotion = () => matches('(prefers-reduced-motion: redu
 
 /**
  * True when the visitor allows motion and uses a precise pointer. Effects like
- * tilt, magnet and the cursor glow only run when this is true.
+ * tilt and the cursor glow only run when this is true.
  */
 export const motionOk = () => !prefersReducedMotion() && matches('(pointer: fine)');

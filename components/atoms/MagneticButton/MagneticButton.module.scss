@@ -11,8 +11,7 @@
   background: var(--surface);
   color: var(--fg);
   cursor: pointer;
-  transition: transform 0.25s var(--ease-out), border-color 0.2s;
-  will-change: transform;
+  transition: border-color 0.2s;
   overflow: hidden;
 
   &:hover {

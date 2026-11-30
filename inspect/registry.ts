@@ -78,7 +78,6 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   button: { name: 'MagneticButton', files: [
     'components/atoms/MagneticButton/MagneticButton.tsx',
     'components/atoms/MagneticButton/MagneticButton.module.scss',
-    'hooks/useMagnetic.ts',
   ] },
   stats: { name: 'HeroStats', files: [
     'components/organisms/HeroStats/HeroStats.tsx',
