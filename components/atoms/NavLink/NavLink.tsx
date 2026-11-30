@@ -1,3 +1,6 @@
+// Components
+import { SectionLink } from '@/components/atoms/SectionLink/SectionLink';
+
 // Types
 import type { NavLinkProps } from './NavLink.types';
 
@@ -6,8 +9,8 @@ import styles from './NavLink.module.scss';
 
 export function NavLink({ href, label }: NavLinkProps) {
   return (
-    <a className={styles.navLink} href={href}>
+    <SectionLink className={styles.navLink} href={href}>
       {label}
-    </a>
+    </SectionLink>
   );
 }
