@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# denys.dev: Next.js build
 
-## Getting Started
-
-First, run the development server:
+Personal portfolio of Denys Nyzhehorodtsev. Next.js 16 (App Router), React 19,
+TypeScript, SCSS modules. Every page is prerendered.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run lint
+npm run typecheck
+npm test           # checks the Inspect registry and the atomic layers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What's where
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+| --- | --- |
+| `app/(en)`, `app/(ua)` | Routes `/` and `/ua`. Two root layouts, so each language has its own `<html lang>` |
+| `content/en.ts`, `content/ua.ts` | All page copy, English and Ukrainian |
+| `components/atoms/` | Smallest parts, driven by props: `ColorDot`, `AppIcon`, `TechChip`, `MiniButton`… |
+| `components/molecules/` | Small groups of atoms: `FrameworkOption`, `StatCard`, `ContactCard`… |
+| `components/organisms/` | Page sections and big blocks: `SiteNav`, `HeroSection`, `ConverterDemo`… |
+| `components/templates/` | `SiteDocument` (html, fonts, theme) and `SitePage` (the whole page) |
+| `components/organisms/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
+| `inspect/registry.ts` | Which source files each `data-inspect` block shows |
+| `app/source/[...file]/route.ts` | Serves those files as plain text, prerendered at build time |
+| `config/frameworks.ts` | Next / Nuxt / Angular switcher: labels, colours and addresses |
+| `config/site.ts` | This site's address, for canonical links and link previews |
+| `lib/icons.tsx` | Every line icon, drawn by `<AppIcon name="…" />` |
+| `styles/` | Tokens (dark by default, `html.light` for light), base styles, fonts |
+| `public/og/` | Link preview cards (EN, UA); regenerate with `bash scripts/og/render.sh` |
+| `public/docs/` | CVs linked from the hero |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Atomic design
 
-## Learn More
+Every component has its own folder, `components/<level>/<Name>/`, with
+`<Name>.tsx` and `<Name>.module.scss` (when it has styles). It may use components
+of its own level or below, never above; `tests/atomic-layers.test.ts` checks that.
+Colours, labels, links and states come in as props; only the outer layout
+(margins, position, grid cell) belongs to the parent.
 
-To learn more about Next.js, take a look at the following resources:
+Components are Server Components unless they need state, effects or events;
+those start with `'use client'`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Three builds, one design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The same site exists in Next.js, Nuxt and Angular, each as its own project. The
+switcher in the nav links between them and keeps the path and section. Inspect
+mode in each build shows that build's own code. Every build follows the same contract:
 
-## Deploy on Vercel
+1. The same `data-inspect` keys on the same blocks.
+2. The same routes: `/` English, `/ua` Ukrainian, section anchors `#svgforce`,
+   `#work`, `#skills`, `#contact`.
+3. The same copy in `content/en.ts` and `content/ua.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When a build moves to another domain, change its address in `config/frameworks.ts`.
