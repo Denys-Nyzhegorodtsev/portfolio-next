@@ -25,7 +25,7 @@ npm test           # checks the Inspect registry and the atomic layers
 | `components/organisms/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
 | `inspect/registry.ts` | Which source files each `data-inspect` block shows |
 | `app/source/[...file]/route.ts` | Serves those files as plain text, prerendered at build time |
-| `config/frameworks.ts` | Next / Nuxt / Angular switcher: labels, colours and addresses |
+| `config/frameworks.ts` | Next / Nuxt / Angular switcher: labels and addresses |
 | `config/site.ts` | This site's address, for canonical links and link previews |
 | `lib/icons.tsx` | Every line icon, drawn by `<AppIcon name="…" />` |
 | `styles/` | Tokens (dark by default, `html.light` for light), base styles, fonts |
