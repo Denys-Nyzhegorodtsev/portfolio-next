@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# filled-in link preview pages (scripts/og/render.sh)
+scripts/og/og-en.html
+scripts/og/og-ua.html
