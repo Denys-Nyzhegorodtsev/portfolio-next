@@ -1,3 +1,4 @@
+// Libraries
 import { Bricolage_Grotesque, Geist, JetBrains_Mono } from 'next/font/google';
 
 // The fallbacks are listed by hand: without them Next puts a metric-adjusted Arial

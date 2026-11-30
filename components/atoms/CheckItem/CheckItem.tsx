@@ -1,6 +1,9 @@
-import type { ReactNode } from 'react';
-import s from './CheckItem.module.scss';
+// Types
+import type { CheckItemProps } from './CheckItem.types';
 
-export function CheckItem({ children }: { children: ReactNode }) {
-  return <li className={s.check}>{children}</li>;
+// Styles
+import styles from './CheckItem.module.scss';
+
+export function CheckItem({ children }: CheckItemProps) {
+  return <li className={styles.check}>{children}</li>;
 }

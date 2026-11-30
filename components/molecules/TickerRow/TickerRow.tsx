@@ -1,25 +1,24 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { PriceChange } from '@/components/atoms/PriceChange/PriceChange';
 import { SparkLine } from '@/components/atoms/SparkLine/SparkLine';
-import { cx } from '@/lib/cx';
-import s from './TickerRow.module.scss';
 
-interface Props {
-  pair: string;
-  price: number;
-  /** Price the 24h change is counted from */
-  open: number;
-  history: number[];
-  flash: 'up' | 'down' | null;
-}
+// Types
+import type { TickerRowProps } from './TickerRow.types';
+
+// Styles
+import styles from './TickerRow.module.scss';
 
 const format = (price: number) =>
   price >= 1000
     ? price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     : price.toFixed(price < 10 ? 4 : 2);
 
-export function TickerRow({ pair, price, open, history, flash }: Props) {
+export function TickerRow({ pair, price, open, history, flash }: TickerRowProps) {
   return (
-    <tr className={cx(s.row, flash === 'up' && s.flashUp, flash === 'down' && s.flashDown)}>
+    <tr className={cx(styles.row, flash === 'up' && styles.flashUp, flash === 'down' && styles.flashDown)}>
       <td>{pair}</td>
       <td>{format(price)}</td>
       <td>

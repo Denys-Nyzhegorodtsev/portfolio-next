@@ -1,20 +1,21 @@
-import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
+// Libraries
 import { cx } from '@/lib/cx';
-import s from './SectionHead.module.scss';
 
-interface Props {
-  eyebrow: string;
-  title: string;
-  text?: string;
-  className?: string;
-}
+// Components
+import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
 
-export function SectionHead({ eyebrow, title, text, className }: Props) {
+// Types
+import type { SectionHeadProps } from './SectionHead.types';
+
+// Styles
+import styles from './SectionHead.module.scss';
+
+export function SectionHead({ eyebrow, title, text, className }: SectionHeadProps) {
   return (
-    <div className={cx(s.head, className)}>
+    <div className={cx(styles.head, className)}>
       <SectionEyebrow text={eyebrow} />
-      <h2 className={s.title}>{title}</h2>
-      {text && <p className={s.text}>{text}</p>}
+      <h2 className={styles.title}>{title}</h2>
+      {text && <p className={styles.text}>{text}</p>}
     </div>
   );
 }

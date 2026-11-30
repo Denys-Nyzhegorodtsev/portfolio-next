@@ -1,14 +1,24 @@
 'use client';
 
+// Libraries
 import { useEffect } from 'react';
+import { inspect } from '@/lib/inspectStore';
+
+// Hooks
+import { useInspect } from '@/hooks/useInspect';
+
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
 import { KbdKey } from '@/components/atoms/KbdKey/KbdKey';
-import { useInspect } from '@/hooks/useInspect';
-import { inspect } from '@/lib/inspectStore';
-import s from './InspectToggle.module.scss';
 
-export function InspectToggle({ label, title }: { label: string; title: string }) {
+// Types
+import type { InspectToggleProps } from './InspectToggle.types';
+
+// Styles
+import styles from './InspectToggle.module.scss';
+
+export function InspectToggle({ label, title }: InspectToggleProps) {
   const { on } = useInspect();
 
   // "I" toggles Inspect mode, Esc leaves it
@@ -24,7 +34,7 @@ export function InspectToggle({ label, title }: { label: string; title: string }
 
   return (
     <IconButton
-      className={s.inspectBtn}
+      className={styles.inspectBtn}
       data-inspect-toggle=""
       aria-pressed={on}
       title={title}
@@ -32,7 +42,7 @@ export function InspectToggle({ label, title }: { label: string; title: string }
     >
       <AppIcon name="inspect" />
       <span>{label}</span>
-      <KbdKey className={s.hideSm} label="I" />
+      <KbdKey className={styles.hideSm} label="I" />
     </IconButton>
   );
 }

@@ -1,6 +1,12 @@
-import type { ComponentProps } from 'react';
-import { WINDOW_COLORS, type WindowAction } from '@/lib/windowColors';
-import s from './WindowButton.module.scss';
+// Libraries
+import { WINDOW_COLORS } from '@/lib/windowColors';
+
+// Types
+import type { WindowAction } from '@/lib/windowColors';
+import type { WindowButtonProps } from './WindowButton.types';
+
+// Styles
+import styles from './WindowButton.module.scss';
 
 const GLYPHS: Record<WindowAction, string> = {
   close: 'M3 3l4 4M7 3 3 7',
@@ -8,13 +14,11 @@ const GLYPHS: Record<WindowAction, string> = {
   max: 'M5 2.5v5M2.5 5h5',
 };
 
-type Props = { action: WindowAction; label: string } & ComponentProps<'button'>;
-
-export function WindowButton({ action, label, ...rest }: Props) {
+export function WindowButton({ action, label, ...rest }: WindowButtonProps) {
   return (
     <button
       type="button"
-      className={s.light}
+      className={styles.light}
       style={{ background: WINDOW_COLORS[action] }}
       aria-label={label}
       title={label}

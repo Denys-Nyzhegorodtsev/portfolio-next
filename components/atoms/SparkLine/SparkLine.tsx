@@ -1,6 +1,10 @@
-import s from './SparkLine.module.scss';
+// Types
+import type { SparkLineProps } from './SparkLine.types';
 
-export function SparkLine({ values }: { values: number[] }) {
+// Styles
+import styles from './SparkLine.module.scss';
+
+export function SparkLine({ values }: SparkLineProps) {
   const up = values.at(-1)! >= values[0];
 
   // scale the series into a 70 × 22 box with 1px padding
@@ -11,7 +15,7 @@ export function SparkLine({ values }: { values: number[] }) {
     .join(' ');
 
   return (
-    <svg className={s.spark} viewBox="0 0 70 22" aria-hidden="true">
+    <svg className={styles.spark} viewBox="0 0 70 22" aria-hidden="true">
       <polyline
         points={points}
         fill="none"

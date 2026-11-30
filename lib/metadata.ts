@@ -1,7 +1,13 @@
-import type { Metadata, Viewport } from 'next';
-import { LOCALES, otherLocale, type Locale } from '@/config/i18n';
+// Config
+import { LOCALES, otherLocale } from '@/config/i18n';
 import { SITE_NAME, SITE_URL } from '@/config/site';
+
+// Content
 import { getContent } from '@/content';
+
+// Types
+import type { Metadata, Viewport } from 'next';
+import type { Locale } from '@/config/i18n';
 
 export const siteViewport: Viewport = {
   width: 'device-width',

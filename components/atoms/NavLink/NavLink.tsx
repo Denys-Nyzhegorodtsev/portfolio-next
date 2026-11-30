@@ -1,8 +1,12 @@
-import s from './NavLink.module.scss';
+// Types
+import type { NavLinkProps } from './NavLink.types';
 
-export function NavLink({ href, label }: { href: string; label: string }) {
+// Styles
+import styles from './NavLink.module.scss';
+
+export function NavLink({ href, label }: NavLinkProps) {
   return (
-    <a className={s.navLink} href={href}>
+    <a className={styles.navLink} href={href}>
       {label}
     </a>
   );

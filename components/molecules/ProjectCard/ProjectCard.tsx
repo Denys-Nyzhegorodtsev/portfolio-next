@@ -1,24 +1,33 @@
 'use client';
 
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Hooks
+import { useTilt } from '@/hooks/useTilt';
+
+// Components
 import { PeriodLabel } from '@/components/atoms/PeriodLabel/PeriodLabel';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
-import type { Project } from '@/content/types';
-import { useTilt } from '@/hooks/useTilt';
-import { cx } from '@/lib/cx';
-import s from './ProjectCard.module.scss';
 
-export function ProjectCard({ project }: { project: Project }) {
+// Types
+import type { ProjectCardProps } from './ProjectCard.types';
+
+// Styles
+import styles from './ProjectCard.module.scss';
+
+export function ProjectCard({ project }: ProjectCardProps) {
   const tilt = useTilt({ max: 6 });
 
   return (
-    <article className={cx(s.card, 'reveal', project.wide && s.wide)} data-inspect="card" {...tilt}>
-      <div className={s.top}>
-        <h3 className={s.title}>{project.name}</h3>
+    <article className={cx(styles.card, 'reveal', project.wide && styles.wide)} data-inspect="card" {...tilt}>
+      <div className={styles.top}>
+        <h3 className={styles.title}>{project.name}</h3>
         <PeriodLabel text={project.when} />
       </div>
-      <div className={s.role}>{project.role}</div>
-      <p className={s.text}>{project.text}</p>
-      <ChipList className={s.tech} items={project.stack} />
+      <div className={styles.role}>{project.role}</div>
+      <p className={styles.text}>{project.text}</p>
+      <ChipList className={styles.tech} items={project.stack} />
     </article>
   );
 }

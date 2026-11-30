@@ -1,23 +1,33 @@
 'use client';
 
+// Libraries
 import { useEffect, useRef, useState } from 'react';
+import { cx } from '@/lib/cx';
+import { langLabel, langOf } from '@/lib/highlight';
+import { inspect } from '@/lib/inspectStore';
+
+// Config
+import { CURRENT } from '@/config/frameworks';
+
+// Hooks
+import { useHighlighter } from '@/hooks/useHighlighter';
+import { useInspect } from '@/hooks/useInspect';
+
+// Components
 import { BlockOutline } from '@/components/atoms/BlockOutline/BlockOutline';
 import { HintToast } from '@/components/atoms/HintToast/HintToast';
 import { CodeView } from '@/components/molecules/CodeView/CodeView';
 import { FileTab } from '@/components/molecules/FileTab/FileTab';
 import { WindowControls } from '@/components/molecules/WindowControls/WindowControls';
-import { CURRENT } from '@/config/frameworks';
-import type { Content } from '@/content/types';
-import { useHighlighter } from '@/hooks/useHighlighter';
-import { useInspect } from '@/hooks/useInspect';
-import { blocks, loadSource } from '@/inspect/registry';
-import { cx } from '@/lib/cx';
-import { langLabel, langOf } from '@/lib/highlight';
-import { inspect } from '@/lib/inspectStore';
-import s from './InspectPanel.module.scss';
 
-/** Window size: normal, minimised to the title bar, or zoomed to fill the screen */
-type Size = 'normal' | 'min' | 'max';
+// Content
+import { blocks, loadSource } from '@/inspect/registry';
+
+// Types
+import type { InspectPanelProps, InspectPanelSize } from './InspectPanel.types';
+
+// Styles
+import styles from './InspectPanel.module.scss';
 
 const fileName = (f: string) => f.split('/').pop()!;
 
@@ -32,7 +42,7 @@ const sameBox = (a: DOMRect | null, b: DOMRect | null) =>
  * and opens its real source files, loaded from inspect/registry.ts. A click
  * pins the block so the panel can be scrolled; Esc or the toolbar leaves.
  */
-export function InspectPanel({ ui }: { ui: Content['ui'] }) {
+export function InspectPanel({ ui }: InspectPanelProps) {
   const { on, current, pinned } = useInspect();
   const highlight = useHighlighter(on);
 
@@ -45,7 +55,7 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
   const [source, setSource] = useState('');
   const [hintOver, setHintOver] = useState(false);
   const [box, setBox] = useState<DOMRect | null>(null);
-  const [size, setSize] = useState<Size>('normal');
+  const [size, setSize] = useState<InspectPanelSize>('normal');
 
   const block = current ? blocks[current] : null;
   // another block starts from its first file
@@ -133,7 +143,7 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
     };
   }, [on, file]);
 
-  const toggleSize = (v: Size) => setSize(size === v ? 'normal' : v);
+  const toggleSize = (v: InspectPanelSize) => setSize(size === v ? 'normal' : v);
 
   return (
     <div>
@@ -147,14 +157,14 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
       {/* the "IDE" with the real source of the block */}
       <div
         ref={ide}
-        className={cx(s.ide, s[size], on && block && s.on)}
+        className={cx(styles.ide, styles[size], on && block && styles.on)}
         role="dialog"
         aria-label={block ? `${block.name} source` : undefined}
         data-inspect="inspect"
       >
         {block && current && (
           <>
-            <div className={s.title} onDoubleClick={() => toggleSize('max')}>
+            <div className={styles.title} onDoubleClick={() => toggleSize('max')}>
               <WindowControls
                 closeLabel={ui.close}
                 minLabel={ui.minimize}
@@ -163,10 +173,10 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
                 onMin={() => toggleSize('min')}
                 onMax={() => toggleSize('max')}
               />
-              <span className={s.path}>{file}</span>
-              <span className={s.pin}>{pinned ? ui.pinned : ui.clickToPin}</span>
+              <span className={styles.path}>{file}</span>
+              <span className={styles.pin}>{pinned ? ui.pinned : ui.clickToPin}</span>
             </div>
-            <div className={s.tabs} role="tablist">
+            <div className={styles.tabs} role="tablist">
               {block.files.map((f, i) => (
                 <FileTab
                   key={f}
@@ -176,8 +186,8 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
                 />
               ))}
             </div>
-            <CodeView ref={view} className={s.code} html={highlight(source, langOf(file))} lines={lineCount} />
-            <div className={s.foot}>
+            <CodeView ref={view} className={styles.code} html={highlight(source, langOf(file))} lines={lineCount} />
+            <div className={styles.foot}>
               <span>{`<${block.name} />`}</span>
               <span>
                 {CURRENT.label} · {lineCount} {ui.lines} · {langLabel[langOf(file)]}

@@ -1,11 +1,12 @@
-import type { ComponentProps } from 'react';
-import s from './CodeTab.module.scss';
+// Types
+import type { CodeTabProps } from './CodeTab.types';
 
-type Props = { label: string; selected?: boolean } & ComponentProps<'button'>;
+// Styles
+import styles from './CodeTab.module.scss';
 
-export function CodeTab({ label, selected = false, ...rest }: Props) {
+export function CodeTab({ label, selected = false, ...rest }: CodeTabProps) {
   return (
-    <button className={s.tab} role="tab" type="button" aria-selected={selected} {...rest}>
+    <button className={styles.tab} role="tab" type="button" aria-selected={selected} {...rest}>
       {label}
     </button>
   );

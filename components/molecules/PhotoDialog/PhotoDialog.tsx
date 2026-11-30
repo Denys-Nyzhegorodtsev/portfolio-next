@@ -1,26 +1,27 @@
 'use client';
 
-import { useImperativeHandle, useRef, useState, type MouseEvent, type Ref } from 'react';
+// Libraries
+import { useImperativeHandle, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CloseButton } from '@/components/atoms/CloseButton/CloseButton';
-import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
-import { useIsClient } from '@/hooks/useIsClient';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './PhotoDialog.module.scss';
 
-export interface PhotoDialogHandle {
-  open: () => void;
-}
+// Hooks
+import { useIsClient } from '@/hooks/useIsClient';
 
-interface Props {
-  alt: string;
-  close: string;
-  ref?: Ref<PhotoDialogHandle>;
-}
+// Components
+import { CloseButton } from '@/components/atoms/CloseButton/CloseButton';
+import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
+
+// Types
+import type { MouseEvent } from 'react';
+import type { PhotoDialogProps } from './PhotoDialog.types';
+
+// Styles
+import styles from './PhotoDialog.module.scss';
 
 /** The photo in a native <dialog>: focus trap, Esc and the top layer for free. */
-export function PhotoDialog({ alt, close, ref }: Props) {
+export function PhotoDialog({ alt, close, ref }: PhotoDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
   const isClient = useIsClient();
@@ -44,12 +45,12 @@ export function PhotoDialog({ alt, close, ref }: Props) {
 
   // in <body>, so the photo's caption is not part of the heading the avatar sits in
   return createPortal(
-    <dialog ref={dialog} className={s.photo} aria-label={alt} onClick={closeOnBackdrop} onClose={() => setClosing(false)}>
-      <figure className={cx(closing && s.closing)}>
-        <PhotoPicture className={s.pic} alt={alt} sizes="86vw" lazy />
+    <dialog ref={dialog} className={styles.photo} aria-label={alt} onClick={closeOnBackdrop} onClose={() => setClosing(false)}>
+      <figure className={cx(closing && styles.closing)}>
+        <PhotoPicture className={styles.pic} alt={alt} sizes="86vw" lazy />
         <figcaption>{alt}</figcaption>
       </figure>
-      <CloseButton className={s.close} label={close} onClick={closePhoto} />
+      <CloseButton className={styles.close} label={close} onClick={closePhoto} />
     </dialog>,
     document.body,
   );

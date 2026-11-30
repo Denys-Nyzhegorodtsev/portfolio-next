@@ -1,3 +1,4 @@
+// Libraries
 import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
 

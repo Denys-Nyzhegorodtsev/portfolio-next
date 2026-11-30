@@ -1,14 +1,20 @@
 'use client';
 
+// Libraries
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './VectorField.module.scss';
+
+// Types
+import type { VectorFieldPoint, VectorFieldProps } from './VectorField.types';
+
+// Styles
+import styles from './VectorField.module.scss';
 
 /**
  * A grid of short ticks that sway slowly and turn away from the cursor.
  * Colours are read from CSS variables, so the field follows the theme.
  */
-export function VectorField({ radius = 160 }: { radius?: number }) {
+export function VectorField({ radius = 160 }: VectorFieldProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -20,7 +26,7 @@ export function VectorField({ radius = 160 }: { radius?: number }) {
 
     let w = 0;
     let h = 0;
-    let pts: { x: number; y: number }[] = [];
+    let pts: VectorFieldPoint[] = [];
     let mx = -999;
     let my = -999;
     let visible = true;
@@ -99,5 +105,5 @@ export function VectorField({ radius = 160 }: { radius?: number }) {
     };
   }, [radius]);
 
-  return <canvas ref={canvas} className={s.field} aria-hidden="true" />;
+  return <canvas ref={canvas} className={styles.field} aria-hidden="true" />;
 }

@@ -1,12 +1,18 @@
+// Components
 import { PeriodLabel } from '@/components/atoms/PeriodLabel/PeriodLabel';
-import s from './EarlierJob.module.scss';
 
-export function EarlierJob({ when, name, text }: { when: string; name: string; text: string }) {
+// Types
+import type { EarlierJobProps } from './EarlierJob.types';
+
+// Styles
+import styles from './EarlierJob.module.scss';
+
+export function EarlierJob({ when, name, text }: EarlierJobProps) {
   return (
-    <div className={s.job}>
+    <div className={styles.job}>
       <PeriodLabel text={when} faint />
-      <b className={s.name}>{name}</b>
-      <span className={s.text}>{text}</span>
+      <b className={styles.name}>{name}</b>
+      <span className={styles.text}>{text}</span>
     </div>
   );
 }

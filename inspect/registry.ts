@@ -17,6 +17,7 @@ export interface InspectBlock {
 export const blocks: Record<string, InspectBlock | undefined> = {
   nav: { name: 'SiteNav', files: [
     'components/organisms/SiteNav/SiteNav.tsx',
+    'components/organisms/SiteNav/SiteNav.types.ts',
     'components/organisms/SiteNav/SiteNav.module.scss',
     'components/atoms/IconButton/IconButton.tsx',
     'components/atoms/IconButton/IconButton.module.scss',
@@ -33,6 +34,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   framework: { name: 'FrameworkSwitcher', files: [
     'components/organisms/FrameworkSwitcher/FrameworkSwitcher.tsx',
+    'components/organisms/FrameworkSwitcher/FrameworkSwitcher.types.ts',
     'components/organisms/FrameworkSwitcher/FrameworkSwitcher.module.scss',
     'components/molecules/FrameworkOption/FrameworkOption.tsx',
     'components/molecules/FrameworkOption/FrameworkOption.module.scss',
@@ -45,6 +47,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   hero: { name: 'HeroSection', files: [
     'components/organisms/HeroSection/HeroSection.tsx',
+    'components/organisms/HeroSection/HeroSection.types.ts',
     'components/organisms/HeroSection/HeroSection.module.scss',
     'components/molecules/StatusPill/StatusPill.tsx',
     'components/molecules/StatusPill/StatusPill.module.scss',
@@ -53,6 +56,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   cvMenu: { name: 'CvMenu', files: [
     'components/molecules/CvMenu/CvMenu.tsx',
+    'components/molecules/CvMenu/CvMenu.types.ts',
     'components/molecules/CvMenu/CvMenu.module.scss',
     'components/atoms/MagneticButton/MagneticButton.tsx',
     'components/atoms/MagneticButton/MagneticButton.module.scss',
@@ -60,6 +64,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   avatar: { name: 'HeroAvatar', files: [
     'components/molecules/HeroAvatar/HeroAvatar.tsx',
+    'components/molecules/HeroAvatar/HeroAvatar.types.ts',
     'components/molecules/HeroAvatar/HeroAvatar.module.scss',
     'components/molecules/PhotoDialog/PhotoDialog.tsx',
     'components/molecules/PhotoDialog/PhotoDialog.module.scss',
@@ -67,20 +72,24 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   portrait: { name: 'HeroPortrait', files: [
     'components/molecules/HeroPortrait/HeroPortrait.tsx',
+    'components/molecules/HeroPortrait/HeroPortrait.types.ts',
     'components/molecules/HeroPortrait/HeroPortrait.module.scss',
     'components/atoms/PhotoPicture/PhotoPicture.tsx',
   ] },
   typing: { name: 'TypedRole', files: [
     'components/molecules/TypedRole/TypedRole.tsx',
+    'components/molecules/TypedRole/TypedRole.types.ts',
     'components/molecules/TypedRole/TypedRole.module.scss',
     'hooks/useTypingEffect.ts',
   ] },
   button: { name: 'MagneticButton', files: [
     'components/atoms/MagneticButton/MagneticButton.tsx',
+    'components/atoms/MagneticButton/MagneticButton.types.ts',
     'components/atoms/MagneticButton/MagneticButton.module.scss',
   ] },
   stats: { name: 'HeroStats', files: [
     'components/organisms/HeroStats/HeroStats.tsx',
+    'components/organisms/HeroStats/HeroStats.types.ts',
     'components/organisms/HeroStats/HeroStats.module.scss',
     'components/molecules/StatCard/StatCard.tsx',
     'components/molecules/StatCard/StatCard.module.scss',
@@ -90,12 +99,14 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   marquee: { name: 'TechMarquee', files: [
     'components/organisms/TechMarquee/TechMarquee.tsx',
+    'components/organisms/TechMarquee/TechMarquee.types.ts',
     'components/organisms/TechMarquee/TechMarquee.module.scss',
     'components/atoms/MarqueeItem/MarqueeItem.tsx',
     'components/atoms/MarqueeItem/MarqueeItem.module.scss',
   ] },
   converter: { name: 'ConverterDemo', files: [
     'components/organisms/ConverterDemo/ConverterDemo.tsx',
+    'components/organisms/ConverterDemo/ConverterDemo.types.ts',
     'components/organisms/ConverterDemo/ConverterDemo.module.scss',
     'components/molecules/WindowBar/WindowBar.tsx',
     'components/molecules/WindowBar/WindowBar.module.scss',
@@ -111,6 +122,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   svgforce: { name: 'SvgForceSection', files: [
     'components/organisms/SvgForceSection/SvgForceSection.tsx',
+    'components/organisms/SvgForceSection/SvgForceSection.types.ts',
     'components/organisms/SvgForceSection/SvgForceSection.module.scss',
     'components/atoms/CheckItem/CheckItem.tsx',
     'components/atoms/CheckItem/CheckItem.module.scss',
@@ -121,6 +133,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   work: { name: 'WorkSection', files: [
     'components/organisms/WorkSection/WorkSection.tsx',
+    'components/organisms/WorkSection/WorkSection.types.ts',
     'components/organisms/WorkSection/WorkSection.module.scss',
     'components/molecules/SectionHead/SectionHead.tsx',
     'components/molecules/SectionHead/SectionHead.module.scss',
@@ -130,6 +143,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   card: { name: 'ProjectCard', files: [
     'components/molecules/ProjectCard/ProjectCard.tsx',
+    'components/molecules/ProjectCard/ProjectCard.types.ts',
     'components/molecules/ProjectCard/ProjectCard.module.scss',
     'components/atoms/PeriodLabel/PeriodLabel.tsx',
     'components/atoms/PeriodLabel/PeriodLabel.module.scss',
@@ -139,6 +153,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   ticker: { name: 'LiveTicker', files: [
     'components/organisms/LiveTicker/LiveTicker.tsx',
+    'components/organisms/LiveTicker/LiveTicker.types.ts',
     'components/organisms/LiveTicker/LiveTicker.module.scss',
     'components/molecules/TickerRow/TickerRow.tsx',
     'components/molecules/TickerRow/TickerRow.module.scss',
@@ -149,6 +164,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   skills: { name: 'SkillsSection', files: [
     'components/organisms/SkillsSection/SkillsSection.tsx',
+    'components/organisms/SkillsSection/SkillsSection.types.ts',
     'components/organisms/SkillsSection/SkillsSection.module.scss',
     'components/molecules/SkillCard/SkillCard.tsx',
     'components/molecules/SkillCard/SkillCard.module.scss',
@@ -159,6 +175,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   contact: { name: 'ContactSection', files: [
     'components/organisms/ContactSection/ContactSection.tsx',
+    'components/organisms/ContactSection/ContactSection.types.ts',
     'components/organisms/ContactSection/ContactSection.module.scss',
     'components/molecules/ContactCard/ContactCard.tsx',
     'components/molecules/ContactCard/ContactCard.module.scss',
@@ -171,6 +188,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   footer: { name: 'SiteFooter', files: [
     'components/organisms/SiteFooter/SiteFooter.tsx',
+    'components/organisms/SiteFooter/SiteFooter.types.ts',
     'components/organisms/SiteFooter/SiteFooter.module.scss',
     'components/molecules/FooterColumn/FooterColumn.tsx',
     'components/molecules/FooterColumn/FooterColumn.module.scss',
@@ -181,6 +199,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
   ] },
   inspect: { name: 'InspectPanel', files: [
     'components/organisms/InspectPanel/InspectPanel.tsx',
+    'components/organisms/InspectPanel/InspectPanel.types.ts',
     'components/organisms/InspectPanel/InspectPanel.module.scss',
     'components/molecules/WindowControls/WindowControls.tsx',
     'components/molecules/WindowControls/WindowControls.module.scss',

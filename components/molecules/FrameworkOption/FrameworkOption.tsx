@@ -1,28 +1,24 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { SoonBadge } from '@/components/atoms/SoonBadge/SoonBadge';
-import { cx } from '@/lib/cx';
-import s from './FrameworkOption.module.scss';
 
-interface Props {
-  label: string;
-  /** Brand colour of the dot */
-  color: string;
-  /** This build */
-  active?: boolean;
-  /** Where the other build lives; without it the button says "soon" */
-  href?: string;
-  soonLabel: string;
-  title?: string;
-}
+// Types
+import type { FrameworkOptionProps } from './FrameworkOption.types';
+
+// Styles
+import styles from './FrameworkOption.module.scss';
 
 /** One button of the framework switcher: this build, a link, or "soon". */
-export function FrameworkOption({ label, color, active, href, soonLabel, title }: Props) {
+export function FrameworkOption({ label, color, active, href, soonLabel, title }: FrameworkOptionProps) {
   const soon = !active && !href;
   const Tag = href ? 'a' : 'span';
 
   return (
     <Tag
-      className={cx(s.opt, active && s.active, soon && s.soon)}
+      className={cx(styles.opt, active && styles.active, soon && styles.soon)}
       href={href}
       title={title}
       aria-current={active ? 'page' : undefined}

@@ -1,18 +1,22 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+// Libraries
+import { useEffect, useId, useRef, useState } from 'react';
+import { cx } from '@/lib/cx';
+
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { MagneticButton } from '@/components/atoms/MagneticButton/MagneticButton';
-import { cx } from '@/lib/cx';
-import s from './CvMenu.module.scss';
 
-interface Props {
-  label: string;
-  files: readonly { label: string; href: string; download: string }[];
-}
+// Types
+import type { KeyboardEvent } from 'react';
+import type { CvMenuProps } from './CvMenu.types';
+
+// Styles
+import styles from './CvMenu.module.scss';
 
 /** One "Download CV" button that opens a short list of the CVs to pick from. */
-export function CvMenu({ label, files }: Props) {
+export function CvMenu({ label, files }: CvMenuProps) {
   const [isOpen, setOpen] = useState(false);
   const listId = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -39,20 +43,20 @@ export function CvMenu({ label, files }: Props) {
   };
 
   return (
-    <div ref={root} className={s.cvMenu} data-inspect="cvMenu" onKeyDown={onKeyDown}>
+    <div ref={root} className={styles.cvMenu} data-inspect="cvMenu" onKeyDown={onKeyDown}>
       <MagneticButton ref={trigger} aria-expanded={isOpen} aria-controls={listId} onClick={() => setOpen(!isOpen)}>
         <AppIcon name="download" />
         {label}
-        <AppIcon name="chevronDown" size={16} className={cx(s.chevron, isOpen && s.open)} />
+        <AppIcon name="chevronDown" size={16} className={cx(styles.chevron, isOpen && styles.open)} />
       </MagneticButton>
 
-      <ul id={listId} className={cx(s.list, isOpen && s.open)}>
+      <ul id={listId} className={cx(styles.list, isOpen && styles.open)}>
         {files.map((f) => (
           <li key={f.href}>
-            <a className={s.item} href={f.href} download={f.download} onClick={() => setOpen(false)}>
+            <a className={styles.item} href={f.href} download={f.download} onClick={() => setOpen(false)}>
               <AppIcon name="fileDownload" />
-              <span className={s.name}>{f.label}</span>
-              <span className={s.ext}>PDF</span>
+              <span className={styles.name}>{f.label}</span>
+              <span className={styles.ext}>PDF</span>
             </a>
           </li>
         ))}

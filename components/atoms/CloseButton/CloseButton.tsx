@@ -1,11 +1,18 @@
-import type { ComponentProps } from 'react';
-import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+// Libraries
 import { cx } from '@/lib/cx';
-import s from './CloseButton.module.scss';
 
-export function CloseButton({ label, className, ...rest }: { label: string } & ComponentProps<'button'>) {
+// Components
+import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+
+// Types
+import type { CloseButtonProps } from './CloseButton.types';
+
+// Styles
+import styles from './CloseButton.module.scss';
+
+export function CloseButton({ label, className, ...rest }: CloseButtonProps) {
   return (
-    <button type="button" className={cx(s.round, className)} aria-label={label} {...rest}>
+    <button type="button" className={cx(styles.round, className)} aria-label={label} {...rest}>
       <AppIcon name="close" />
     </button>
   );

@@ -1,24 +1,20 @@
-import type { Ref } from 'react';
+// Libraries
 import { cx } from '@/lib/cx';
-import s from './CodeView.module.scss';
 
-interface Props {
-  /** Output of highlight(), which escapes the source */
-  html: string;
-  lines: number;
-  className?: string;
-  /** The scrolling element */
-  ref?: Ref<HTMLDivElement>;
-}
+// Types
+import type { CodeViewProps } from './CodeView.types';
+
+// Styles
+import styles from './CodeView.module.scss';
 
 /** Highlighted source with line numbers. */
-export function CodeView({ html, lines, className, ref }: Props) {
+export function CodeView({ html, lines, className, ref }: CodeViewProps) {
   const numbers = Array.from({ length: lines }, (_, i) => i + 1).join('\n');
 
   return (
-    <div ref={ref} className={cx(s.view, className)}>
-      <div className={s.ln}>{numbers}</div>
-      <pre className={s.code} dangerouslySetInnerHTML={{ __html: html }} />
+    <div ref={ref} className={cx(styles.view, className)}>
+      <div className={styles.ln}>{numbers}</div>
+      <pre className={styles.code} dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

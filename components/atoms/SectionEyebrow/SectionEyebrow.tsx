@@ -1,6 +1,10 @@
-import s from './SectionEyebrow.module.scss';
+// Types
+import type { SectionEyebrowProps } from './SectionEyebrow.types';
+
+// Styles
+import styles from './SectionEyebrow.module.scss';
 
 /** Small "// label" above a section title. */
-export function SectionEyebrow({ text }: { text: string }) {
-  return <div className={s.eyebrow}>{text}</div>;
+export function SectionEyebrow({ text }: SectionEyebrowProps) {
+  return <div className={styles.eyebrow}>{text}</div>;
 }

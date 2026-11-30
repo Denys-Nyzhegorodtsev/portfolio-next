@@ -1,10 +1,18 @@
-import { TechChip } from '@/components/atoms/TechChip/TechChip';
+// Libraries
 import { cx } from '@/lib/cx';
-import s from './ChipList.module.scss';
 
-export function ChipList({ items, className }: { items: string[]; className?: string }) {
+// Components
+import { TechChip } from '@/components/atoms/TechChip/TechChip';
+
+// Types
+import type { ChipListProps } from './ChipList.types';
+
+// Styles
+import styles from './ChipList.module.scss';
+
+export function ChipList({ items, className }: ChipListProps) {
   return (
-    <div className={cx(s.chips, className)}>
+    <div className={cx(styles.chips, className)}>
       {items.map((item) => (
         <TechChip key={item} label={item} />
       ))}

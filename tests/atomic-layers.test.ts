@@ -1,3 +1,4 @@
+// Libraries
 import { globSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +27,14 @@ describe('Atomic layers', () => {
       for (const [, level, name] of readFileSync(f, 'utf8').matchAll(/from '@\/components\/(\w+)\/(\w+)\//g)) {
         expect(LEVELS.indexOf(level), `${f} uses ${name}`).toBeLessThanOrEqual(levelOf(f));
       }
+    }
+  });
+
+  it('keeps types out of components, in <Name>.types.ts next to them', () => {
+    for (const f of files) {
+      const code = readFileSync(f, 'utf8');
+      expect(code, f).not.toMatch(/^(export )?(interface|type) /m);
+      expect(code, `${f} has inline prop types`).not.toMatch(/^export (default )?(async )?function \w+\([^)]*\}: [^)]*\{/m);
     }
   });
 });

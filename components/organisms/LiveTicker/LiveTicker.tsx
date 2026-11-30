@@ -1,20 +1,19 @@
 'use client';
 
+// Libraries
 import { useEffect, useState } from 'react';
-import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
-import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './LiveTicker.module.scss';
 
-interface Row {
-  pair: string;
-  price: number;
-  open: number;
-  history: number[];
-  flash: 'up' | 'down' | null;
-  flashKey: number;
-}
+// Components
+import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
+import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
+
+// Types
+import type { LiveTickerProps, LiveTickerRow } from './LiveTicker.types';
+
+// Styles
+import styles from './LiveTicker.module.scss';
 
 const SEED: [string, number][] = [
   ['BTC/USDT', 96420],
@@ -24,7 +23,7 @@ const SEED: [string, number][] = [
   ['XRP/USDT', 1.4231],
 ];
 
-const START: Row[] = SEED.map(([pair, v]) => ({
+const START: LiveTickerRow[] = SEED.map(([pair, v]) => ({
   pair,
   price: v,
   open: v,
@@ -34,7 +33,7 @@ const START: Row[] = SEED.map(([pair, v]) => ({
 }));
 
 /** The row after one price change of `factor`. */
-function tick(row: Row, factor: number): Row {
+function tick(row: LiveTickerRow, factor: number): LiveTickerRow {
   const price = row.price * factor;
   return {
     ...row,
@@ -45,19 +44,12 @@ function tick(row: Row, factor: number): Row {
   };
 }
 
-interface Props {
-  connected: string;
-  head: string[];
-  note: string;
-  className?: string;
-}
-
 /**
  * A fake price stream. In production this would be a WebSocket; here a timer
  * pushes a tick to one row every 1.6–3 s (never the same row twice in a row),
  * calm enough to read. Re-keying the row on each tick restarts its flash.
  */
-export function LiveTicker({ connected, head, note, className }: Props) {
+export function LiveTicker({ connected, head, note, className }: LiveTickerProps) {
   const [rows, setRows] = useState(START);
   const [rate, setRate] = useState(0);
 
@@ -93,15 +85,15 @@ export function LiveTicker({ connected, head, note, className }: Props) {
   }, []);
 
   return (
-    <div className={cx(s.ticker, className)} data-inspect="ticker">
-      <div className={s.head}>
-        <span className={s.ws}>
+    <div className={cx(styles.ticker, className)} data-inspect="ticker">
+      <div className={styles.head}>
+        <span className={styles.ws}>
           <ColorDot color="var(--up)" pulse="var(--up)" />
           {connected}
         </span>
         <span>{rate} msg/s</span>
       </div>
-      <table className={s.table}>
+      <table className={styles.table}>
         <thead>
           <tr>
             {head.map((h) => (
@@ -122,7 +114,7 @@ export function LiveTicker({ connected, head, note, className }: Props) {
           ))}
         </tbody>
       </table>
-      <div className={s.note}>{note}</div>
+      <div className={styles.note}>{note}</div>
     </div>
   );
 }

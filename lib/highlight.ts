@@ -1,3 +1,4 @@
+// Types
 import type PrismNamespace from 'prismjs';
 
 export type PrismInstance = typeof PrismNamespace;

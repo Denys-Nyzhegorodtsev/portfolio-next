@@ -1,14 +1,24 @@
+// Libraries
 import Link from 'next/link';
-import { LogoMark } from '@/components/atoms/LogoMark/LogoMark';
-import { LOCALES, type Locale } from '@/config/i18n';
-import s from './Logo.module.scss';
 
-export function Logo({ locale }: { locale: Locale }) {
+// Config
+import { LOCALES } from '@/config/i18n';
+
+// Components
+import { LogoMark } from '@/components/atoms/LogoMark/LogoMark';
+
+// Types
+import type { LogoProps } from './Logo.types';
+
+// Styles
+import styles from './Logo.module.scss';
+
+export function Logo({ locale }: LogoProps) {
   return (
-    <Link className={s.logo} href={LOCALES[locale].path} aria-label="Denys Nyzhehorodtsev, home">
+    <Link className={styles.logo} href={LOCALES[locale].path} aria-label="Denys Nyzhehorodtsev, home">
       <LogoMark />
       <span>
-        denys<span className={s.tld}>.dev</span>
+        denys<span className={styles.tld}>.dev</span>
       </span>
     </Link>
   );

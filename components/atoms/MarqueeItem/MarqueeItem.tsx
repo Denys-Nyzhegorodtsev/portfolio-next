@@ -1,8 +1,12 @@
-import s from './MarqueeItem.module.scss';
+// Types
+import type { MarqueeItemProps } from './MarqueeItem.types';
 
-export function MarqueeItem({ label, hidden }: { label: string; hidden?: boolean }) {
+// Styles
+import styles from './MarqueeItem.module.scss';
+
+export function MarqueeItem({ label, hidden }: MarqueeItemProps) {
   return (
-    <span className={s.item} aria-hidden={hidden || undefined}>
+    <span className={styles.item} aria-hidden={hidden || undefined}>
       {label}
     </span>
   );

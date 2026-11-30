@@ -1,3 +1,4 @@
+// Libraries
 import { prefersReducedMotion } from './motion';
 
 /** Marks the caret position inside code before it is highlighted. */

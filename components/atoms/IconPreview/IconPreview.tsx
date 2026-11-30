@@ -1,6 +1,12 @@
+// Libraries
 import { useId } from 'react';
+
+// Types
 import type { IconProps } from '@/content/snippets';
-import s from './IconPreview.module.scss';
+import type { IconPreviewProps } from './IconPreview.types';
+
+// Styles
+import styles from './IconPreview.module.scss';
 
 // the colours of the source SVG, used by variant="original"
 const ORIGINAL = { from: '#FF5F6D', to: '#FFC371' };
@@ -19,7 +25,7 @@ function paintOf(p: IconProps) {
  * Renders the demo heart the way an SVGForce <Icon> would with these props,
  * so the preview changes as the code in ConverterDemo changes.
  */
-export function IconPreview({ label, ...props }: IconProps & { label: string }) {
+export function IconPreview({ label, ...props }: IconPreviewProps) {
   const id = `heart-${useId()}`;
   const paint = paintOf(props);
 
@@ -43,7 +49,7 @@ export function IconPreview({ label, ...props }: IconProps & { label: string }) 
 
   return (
     <svg
-      className={s.icon}
+      className={styles.icon}
       viewBox="0 0 100 100"
       role="img"
       aria-label={label}

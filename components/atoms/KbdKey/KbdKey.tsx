@@ -1,6 +1,12 @@
+// Libraries
 import { cx } from '@/lib/cx';
-import s from './KbdKey.module.scss';
 
-export function KbdKey({ label, className }: { label: string; className?: string }) {
-  return <kbd className={cx(s.key, className)}>{label}</kbd>;
+// Types
+import type { KbdKeyProps } from './KbdKey.types';
+
+// Styles
+import styles from './KbdKey.module.scss';
+
+export function KbdKey({ label, className }: KbdKeyProps) {
+  return <kbd className={cx(styles.key, className)}>{label}</kbd>;
 }

@@ -1,13 +1,8 @@
-interface Props {
-  alt: string;
-  /** `sizes` of the image; without it only the small file is used */
-  sizes?: string;
-  lazy?: boolean;
-  className?: string;
-}
+// Types
+import type { PhotoPictureProps } from './PhotoPicture.types';
 
 /** The owner's photo, 4:5. AVIF with a WebP fallback, two widths each. */
-export function PhotoPicture({ alt, sizes, lazy, className }: Props) {
+export function PhotoPicture({ alt, sizes, lazy, className }: PhotoPictureProps) {
   const srcSet = (ext: 'avif' | 'webp') =>
     sizes ? `/images/me/me-360.${ext} 360w, /images/me/me-720.${ext} 720w` : `/images/me/me-360.${ext}`;
 

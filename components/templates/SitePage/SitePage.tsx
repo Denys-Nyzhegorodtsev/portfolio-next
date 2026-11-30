@@ -1,3 +1,4 @@
+// Components
 import { CursorGlow } from '@/components/atoms/CursorGlow/CursorGlow';
 import { ContactSection } from '@/components/organisms/ContactSection/ContactSection';
 import { HeroSection } from '@/components/organisms/HeroSection/HeroSection';
@@ -9,16 +10,22 @@ import { SkillsSection } from '@/components/organisms/SkillsSection/SkillsSectio
 import { SvgForceSection } from '@/components/organisms/SvgForceSection/SvgForceSection';
 import { TechMarquee } from '@/components/organisms/TechMarquee/TechMarquee';
 import { WorkSection } from '@/components/organisms/WorkSection/WorkSection';
-import type { Locale } from '@/config/i18n';
+
+// Content
 import { getContent } from '@/content';
-import s from './SitePage.module.scss';
+
+// Types
+import type { SitePageProps } from './SitePage.types';
+
+// Styles
+import styles from './SitePage.module.scss';
 
 /** The whole page in one language. */
-export function SitePage({ locale }: { locale: Locale }) {
+export function SitePage({ locale }: SitePageProps) {
   const c = getContent(locale);
 
   return (
-    <div className={s.layout}>
+    <div className={styles.layout}>
       <CursorGlow />
       <SiteNav locale={locale} content={c} />
       <main id="top">

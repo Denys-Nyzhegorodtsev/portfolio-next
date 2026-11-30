@@ -1,5 +1,9 @@
-import s from './TechChip.module.scss';
+// Types
+import type { TechChipProps } from './TechChip.types';
 
-export function TechChip({ label }: { label: string }) {
-  return <span className={s.chip}>{label}</span>;
+// Styles
+import styles from './TechChip.module.scss';
+
+export function TechChip({ label }: TechChipProps) {
+  return <span className={styles.chip}>{label}</span>;
 }

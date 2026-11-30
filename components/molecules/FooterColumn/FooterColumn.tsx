@@ -1,10 +1,13 @@
-import type { ReactNode } from 'react';
-import s from './FooterColumn.module.scss';
+// Types
+import type { FooterColumnProps } from './FooterColumn.types';
 
-export function FooterColumn({ title, as: Tag = 'div', children }: { title: string; as?: 'div' | 'nav'; children: ReactNode }) {
+// Styles
+import styles from './FooterColumn.module.scss';
+
+export function FooterColumn({ title, as: Tag = 'div', children }: FooterColumnProps) {
   return (
     <Tag aria-label={Tag === 'nav' ? title : undefined}>
-      <h2 className={s.title}>{title}</h2>
+      <h2 className={styles.title}>{title}</h2>
       {children}
     </Tag>
   );
