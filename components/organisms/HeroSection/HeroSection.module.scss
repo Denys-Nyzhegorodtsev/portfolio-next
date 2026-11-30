@@ -55,13 +55,28 @@
   }
 }
 
-// on narrow screens the avatar sits right after the first name
-.first {
-  @media (max-width: 1080px) {
+// on tablets the avatar sits to the right of the whole name, centred on its two lines
+@media (min-width: 481px) and (max-width: 1080px) {
+  .title {
+    position: relative;
+    width: fit-content;
+  }
+
+  .first .avatar {
+    position: absolute;
+    inset-block: 0;
+    left: calc(100% + 0.25em);
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 0.3em;
+  }
+}
+
+// on phones the surname leaves no room there: the right edge of the first name's line
+@media (max-width: 480px) {
+  .first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 

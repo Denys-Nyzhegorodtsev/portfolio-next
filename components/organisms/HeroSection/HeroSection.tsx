@@ -27,7 +27,7 @@ export function HeroSection({ content: c }: { content: Content['hero'] }) {
             <h1 className={s.title} aria-label={`${c.first} ${c.last}`}>
               <span className={cx(s.line, s.first)}>
                 <span>{c.first}</span>
-                <HeroAvatar alt={c.photoAlt} show={c.photoShow} close={c.photoClose} />
+                <HeroAvatar className={s.avatar} alt={c.photoAlt} show={c.photoShow} close={c.photoClose} />
               </span>
               <span className={s.line}>
                 <span className={s.grad}>{c.last}</span>
