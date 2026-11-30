@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { cx } from '@/lib/cx';
 
 // Components
-import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
+import { FrameworkLogo } from '@/components/atoms/FrameworkLogo/FrameworkLogo';
 import { SoonBadge } from '@/components/atoms/SoonBadge/SoonBadge';
 
 // Types
@@ -13,14 +13,14 @@ import type { FrameworkOptionProps } from './FrameworkOption.types';
 import styles from './FrameworkOption.module.scss';
 
 /** One button of the framework switcher: this build, a link, or "soon". */
-export function FrameworkOption({ label, color, active, href, soonLabel, title }: FrameworkOptionProps) {
+export function FrameworkOption({ id, label, active, href, soonLabel, title }: FrameworkOptionProps) {
   const soon = !active && !href;
   const className = cx(styles.opt, active && styles.active, soon && styles.soon);
 
   if (href) {
     return (
       <Link className={className} href={href} title={title}>
-        <ColorDot color={color} size={7} />
+        <FrameworkLogo id={id} />
         {label}
       </Link>
     );
@@ -32,7 +32,7 @@ export function FrameworkOption({ label, color, active, href, soonLabel, title }
       aria-current={active ? 'page' : undefined}
       aria-disabled={soon || undefined}
     >
-      <ColorDot color={color} size={7} />
+      <FrameworkLogo id={id} />
       {label}
       {soon && <SoonBadge label={soonLabel} />}
     </span>

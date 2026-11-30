@@ -33,8 +33,8 @@ export function FrameworkSwitcher({ label, soonLabel, hereLabel, className }: Fr
         return (
           <FrameworkOption
             key={f.id}
+            id={f.id}
             label={f.label}
-            color={f.color}
             active={active}
             href={href}
             title={title}
