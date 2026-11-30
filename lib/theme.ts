@@ -4,7 +4,7 @@ const KEY = 'theme';
 const LIGHT = '(prefers-color-scheme: light)';
 
 /**
- * Runs in <head> before the first paint, so there is no flash. Dark-first, but
+ * Runs at the top of <body>, before the first paint, so there is no flash. Dark-first, but
  * follows the system setting until the visitor picks a theme.
  */
 export const THEME_SCRIPT = `(() => {
