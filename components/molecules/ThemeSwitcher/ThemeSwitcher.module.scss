@@ -1,0 +1,7 @@
+.moon,
+:global(html.light) .sun {
+  display: none;
+}
+:global(html.light) .moon {
+  display: block;
+}
