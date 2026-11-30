@@ -1,5 +1,5 @@
-import s from './SoonBadge.module.scss';
+import styles from './SoonBadge.module.scss';
 
 export function SoonBadge({ label }: { label: string }) {
-  return <sup className={s.badge}>{label}</sup>;
+  return <sup className={styles.badge}>{label}</sup>;
 }

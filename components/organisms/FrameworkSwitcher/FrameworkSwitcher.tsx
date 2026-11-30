@@ -5,7 +5,7 @@ import { FrameworkOption } from '@/components/molecules/FrameworkOption/Framewor
 import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
 import { useUrlTail } from '@/hooks/useUrlTail';
 import { cx } from '@/lib/cx';
-import s from './FrameworkSwitcher.module.scss';
+import styles from './FrameworkSwitcher.module.scss';
 
 interface Props {
   label: string;
@@ -19,7 +19,7 @@ export function FrameworkSwitcher({ label, soonLabel, hereLabel, className }: Pr
   const path = usePathname() + useUrlTail();
 
   return (
-    <div className={cx(s.fw, className)} role="group" aria-label={label} data-inspect="framework">
+    <div className={cx(styles.fw, className)} role="group" aria-label={label} data-inspect="framework">
       {FRAMEWORKS.map((f) => {
         const active = f.id === CURRENT.id;
         const href = !active && f.url ? f.url + path : undefined;

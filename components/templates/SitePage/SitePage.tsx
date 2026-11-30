@@ -11,14 +11,14 @@ import { TechMarquee } from '@/components/organisms/TechMarquee/TechMarquee';
 import { WorkSection } from '@/components/organisms/WorkSection/WorkSection';
 import type { Locale } from '@/config/i18n';
 import { getContent } from '@/content';
-import s from './SitePage.module.scss';
+import styles from './SitePage.module.scss';
 
 /** The whole page in one language. */
 export function SitePage({ locale }: { locale: Locale }) {
   const c = getContent(locale);
 
   return (
-    <div className={s.layout}>
+    <div className={styles.layout}>
       <CursorGlow />
       <SiteNav locale={locale} content={c} />
       <main id="top">

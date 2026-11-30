@@ -1,5 +1,5 @@
 import { ArrowButton } from '@/components/atoms/ArrowButton/ArrowButton';
-import s from './StepNav.module.scss';
+import styles from './StepNav.module.scss';
 
 interface Props {
   caption: string;
@@ -11,9 +11,9 @@ interface Props {
 /** ‹ caption › under a preview. */
 export function StepNav({ caption, first, onPrev, onNext }: Props) {
   return (
-    <div className={s.steps}>
+    <div className={styles.steps}>
       <ArrowButton direction="prev" label="Previous" disabled={first} onClick={onPrev} />
-      <span className={s.caption}>{caption}</span>
+      <span className={styles.caption}>{caption}</span>
       <ArrowButton direction="next" label="Next" onClick={onNext} />
     </div>
   );

@@ -6,7 +6,7 @@ import { FrameworkSwitcher } from '@/components/organisms/FrameworkSwitcher/Fram
 import type { Locale } from '@/config/i18n';
 import { EMAIL, LINKS } from '@/content/contacts';
 import type { Content } from '@/content/types';
-import s from './SiteFooter.module.scss';
+import styles from './SiteFooter.module.scss';
 
 /** Cached, so the page stays static and is rebuilt once in a while. */
 async function currentYear() {
@@ -19,16 +19,16 @@ export async function SiteFooter({ locale, content: c }: { locale: Locale; conte
   const year = await currentYear();
 
   return (
-    <footer className={s.footer} data-inspect="footer">
+    <footer className={styles.footer} data-inspect="footer">
       <div className="wrap">
-        <div className={s.top}>
-          <div className={s.brand}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
             <Logo locale={locale} />
             <p>{c.footer.tagline}</p>
           </div>
 
           <FooterColumn as="nav" title={c.footer.contacts}>
-            <ul className={s.socials}>
+            <ul className={styles.socials}>
               <li>
                 <SocialLink icon="email" label={EMAIL} href={`mailto:${EMAIL}`} title={EMAIL} />
               </li>
@@ -45,7 +45,7 @@ export async function SiteFooter({ locale, content: c }: { locale: Locale; conte
           </FooterColumn>
         </div>
 
-        <div className={s.bottom}>
+        <div className={styles.bottom}>
           <span>
             © {year} {c.footer.rights} · {c.footer.built}
           </span>

@@ -1,7 +1,7 @@
 import { PriceChange } from '@/components/atoms/PriceChange/PriceChange';
 import { SparkLine } from '@/components/atoms/SparkLine/SparkLine';
 import { cx } from '@/lib/cx';
-import s from './TickerRow.module.scss';
+import styles from './TickerRow.module.scss';
 
 interface Props {
   pair: string;
@@ -19,7 +19,7 @@ const format = (price: number) =>
 
 export function TickerRow({ pair, price, open, history, flash }: Props) {
   return (
-    <tr className={cx(s.row, flash === 'up' && s.flashUp, flash === 'down' && s.flashDown)}>
+    <tr className={cx(styles.row, flash === 'up' && styles.flashUp, flash === 'down' && styles.flashDown)}>
       <td>{pair}</td>
       <td>{format(price)}</td>
       <td>

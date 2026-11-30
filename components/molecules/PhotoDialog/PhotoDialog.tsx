@@ -7,7 +7,7 @@ import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
 import { useIsClient } from '@/hooks/useIsClient';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './PhotoDialog.module.scss';
+import styles from './PhotoDialog.module.scss';
 
 export interface PhotoDialogHandle {
   open: () => void;
@@ -44,12 +44,12 @@ export function PhotoDialog({ alt, close, ref }: Props) {
 
   // in <body>, so the photo's caption is not part of the heading the avatar sits in
   return createPortal(
-    <dialog ref={dialog} className={s.photo} aria-label={alt} onClick={closeOnBackdrop} onClose={() => setClosing(false)}>
-      <figure className={cx(closing && s.closing)}>
-        <PhotoPicture className={s.pic} alt={alt} sizes="86vw" lazy />
+    <dialog ref={dialog} className={styles.photo} aria-label={alt} onClick={closeOnBackdrop} onClose={() => setClosing(false)}>
+      <figure className={cx(closing && styles.closing)}>
+        <PhotoPicture className={styles.pic} alt={alt} sizes="86vw" lazy />
         <figcaption>{alt}</figcaption>
       </figure>
-      <CloseButton className={s.close} label={close} onClick={closePhoto} />
+      <CloseButton className={styles.close} label={close} onClick={closePhoto} />
     </dialog>,
     document.body,
   );

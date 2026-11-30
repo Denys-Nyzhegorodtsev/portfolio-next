@@ -10,7 +10,7 @@ import { useHighlighter } from '@/hooks/useHighlighter';
 import { createConverterStory } from '@/lib/converterStory';
 import { cx } from '@/lib/cx';
 import { CARET } from '@/lib/typeTo';
-import s from './ConverterDemo.module.scss';
+import styles from './ConverterDemo.module.scss';
 
 /** The SVGForce story on a loop: see lib/converterStory.ts. */
 export function ConverterDemo({ previewLabel, className }: { previewLabel: string; className?: string }) {
@@ -39,17 +39,17 @@ export function ConverterDemo({ previewLabel, className }: { previewLabel: strin
 
   return (
     <div
-      className={cx(s.conv, className)}
+      className={cx(styles.conv, className)}
       data-inspect="converter"
       onPointerEnter={story.pause}
       onPointerLeave={story.leave}
       onFocus={story.pause}
       onBlur={onBlur}
     >
-      <div className={s.inner}>
+      <div className={styles.inner}>
         <WindowBar title="svgforce.dev / generator" />
-        <div className={s.body}>
-          <div className={s.preview}>
+        <div className={styles.body}>
+          <div className={styles.preview}>
             <IconPreview {...step.props} label={previewLabel} />
             <StepNav
               caption={tab === 'svg' ? 'source' : step.label}
@@ -58,13 +58,13 @@ export function ConverterDemo({ previewLabel, className }: { previewLabel: strin
               onNext={() => story.go(1)}
             />
           </div>
-          <div className={s.codeCol}>
-            <div className={s.tabs} role="tablist">
+          <div className={styles.codeCol}>
+            <div className={styles.tabs} role="tablist">
               {FILES.map((f) => (
                 <CodeTab key={f.id} label={f.file} selected={f.id === tab} onClick={() => story.pickTab(f.id)} />
               ))}
             </div>
-            <pre ref={pre} className={s.code}>
+            <pre ref={pre} className={styles.code}>
               <code dangerouslySetInnerHTML={{ __html: html }} />
             </pre>
           </div>

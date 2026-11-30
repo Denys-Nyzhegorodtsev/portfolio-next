@@ -14,7 +14,7 @@ import { blocks, loadSource } from '@/inspect/registry';
 import { cx } from '@/lib/cx';
 import { langLabel, langOf } from '@/lib/highlight';
 import { inspect } from '@/lib/inspectStore';
-import s from './InspectPanel.module.scss';
+import styles from './InspectPanel.module.scss';
 
 /** Window size: normal, minimised to the title bar, or zoomed to fill the screen */
 type Size = 'normal' | 'min' | 'max';
@@ -147,14 +147,14 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
       {/* the "IDE" with the real source of the block */}
       <div
         ref={ide}
-        className={cx(s.ide, s[size], on && block && s.on)}
+        className={cx(styles.ide, styles[size], on && block && styles.on)}
         role="dialog"
         aria-label={block ? `${block.name} source` : undefined}
         data-inspect="inspect"
       >
         {block && current && (
           <>
-            <div className={s.title} onDoubleClick={() => toggleSize('max')}>
+            <div className={styles.title} onDoubleClick={() => toggleSize('max')}>
               <WindowControls
                 closeLabel={ui.close}
                 minLabel={ui.minimize}
@@ -163,10 +163,10 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
                 onMin={() => toggleSize('min')}
                 onMax={() => toggleSize('max')}
               />
-              <span className={s.path}>{file}</span>
-              <span className={s.pin}>{pinned ? ui.pinned : ui.clickToPin}</span>
+              <span className={styles.path}>{file}</span>
+              <span className={styles.pin}>{pinned ? ui.pinned : ui.clickToPin}</span>
             </div>
-            <div className={s.tabs} role="tablist">
+            <div className={styles.tabs} role="tablist">
               {block.files.map((f, i) => (
                 <FileTab
                   key={f}
@@ -176,8 +176,8 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
                 />
               ))}
             </div>
-            <CodeView ref={view} className={s.code} html={highlight(source, langOf(file))} lines={lineCount} />
-            <div className={s.foot}>
+            <CodeView ref={view} className={styles.code} html={highlight(source, langOf(file))} lines={lineCount} />
+            <div className={styles.foot}>
               <span>{`<${block.name} />`}</span>
               <span>
                 {CURRENT.label} · {lineCount} {ui.lines} · {langLabel[langOf(file)]}

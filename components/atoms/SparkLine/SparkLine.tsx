@@ -1,4 +1,4 @@
-import s from './SparkLine.module.scss';
+import styles from './SparkLine.module.scss';
 
 export function SparkLine({ values }: { values: number[] }) {
   const up = values.at(-1)! >= values[0];
@@ -11,7 +11,7 @@ export function SparkLine({ values }: { values: number[] }) {
     .join(' ');
 
   return (
-    <svg className={s.spark} viewBox="0 0 70 22" aria-hidden="true">
+    <svg className={styles.spark} viewBox="0 0 70 22" aria-hidden="true">
       <polyline
         points={points}
         fill="none"

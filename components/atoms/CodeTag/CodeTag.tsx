@@ -1,5 +1,5 @@
-import s from './CodeTag.module.scss';
+import styles from './CodeTag.module.scss';
 
 export function CodeTag({ label }: { label: string }) {
-  return <code className={s.tag}>{label}</code>;
+  return <code className={styles.tag}>{label}</code>;
 }

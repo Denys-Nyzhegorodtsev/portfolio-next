@@ -5,7 +5,7 @@ import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './LiveTicker.module.scss';
+import styles from './LiveTicker.module.scss';
 
 interface Row {
   pair: string;
@@ -93,15 +93,15 @@ export function LiveTicker({ connected, head, note, className }: Props) {
   }, []);
 
   return (
-    <div className={cx(s.ticker, className)} data-inspect="ticker">
-      <div className={s.head}>
-        <span className={s.ws}>
+    <div className={cx(styles.ticker, className)} data-inspect="ticker">
+      <div className={styles.head}>
+        <span className={styles.ws}>
           <ColorDot color="var(--up)" pulse="var(--up)" />
           {connected}
         </span>
         <span>{rate} msg/s</span>
       </div>
-      <table className={s.table}>
+      <table className={styles.table}>
         <thead>
           <tr>
             {head.map((h) => (
@@ -122,7 +122,7 @@ export function LiveTicker({ connected, head, note, className }: Props) {
           ))}
         </tbody>
       </table>
-      <div className={s.note}>{note}</div>
+      <div className={styles.note}>{note}</div>
     </div>
   );
 }

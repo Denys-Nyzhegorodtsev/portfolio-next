@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
-import s from './VectorField.module.scss';
+import styles from './VectorField.module.scss';
 
 /**
  * A grid of short ticks that sway slowly and turn away from the cursor.
@@ -99,5 +99,5 @@ export function VectorField({ radius = 160 }: { radius?: number }) {
     };
   }, [radius]);
 
-  return <canvas ref={canvas} className={s.field} aria-hidden="true" />;
+  return <canvas ref={canvas} className={styles.field} aria-hidden="true" />;
 }

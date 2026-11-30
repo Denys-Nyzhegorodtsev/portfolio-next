@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
 import { PhotoDialog, type PhotoDialogHandle } from '@/components/molecules/PhotoDialog/PhotoDialog';
 import { cx } from '@/lib/cx';
-import s from './HeroAvatar.module.scss';
+import styles from './HeroAvatar.module.scss';
 
 interface Props {
   alt: string;
@@ -22,9 +22,9 @@ export function HeroAvatar({ alt, show, close, className }: Props) {
   const dialog = useRef<PhotoDialogHandle>(null);
 
   return (
-    <span className={cx(s.avatarWrap, className)} data-inspect="avatar">
-      <button type="button" className={s.avatar} aria-label={show} onClick={() => dialog.current?.open()}>
-        <span className={s.face}>
+    <span className={cx(styles.avatarWrap, className)} data-inspect="avatar">
+      <button type="button" className={styles.avatar} aria-label={show} onClick={() => dialog.current?.open()}>
+        <span className={styles.face}>
           <PhotoPicture alt="" lazy />
         </span>
       </button>

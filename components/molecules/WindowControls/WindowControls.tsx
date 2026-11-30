@@ -1,5 +1,5 @@
 import { WindowButton } from '@/components/atoms/WindowButton/WindowButton';
-import s from './WindowControls.module.scss';
+import styles from './WindowControls.module.scss';
 
 interface Props {
   closeLabel: string;
@@ -13,7 +13,7 @@ interface Props {
 /** Window buttons, like macOS: close, minimise, zoom. */
 export function WindowControls({ closeLabel, minLabel, maxLabel, onClose, onMin, onMax }: Props) {
   return (
-    <div className={s.lights}>
+    <div className={styles.lights}>
       <WindowButton action="close" label={closeLabel} onClick={onClose} />
       <WindowButton action="min" label={minLabel} onClick={onMin} />
       <WindowButton action="max" label={maxLabel} onClick={onMax} />

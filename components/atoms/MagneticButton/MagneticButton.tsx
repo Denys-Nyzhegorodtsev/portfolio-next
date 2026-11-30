@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { cx } from '@/lib/cx';
-import s from './MagneticButton.module.scss';
+import styles from './MagneticButton.module.scss';
 
 type Props = {
   /** Makes it a link */
@@ -13,7 +13,7 @@ type Props = {
 
 export function MagneticButton({ href, variant = 'ghost', external, children, ...rest }: Props) {
   const shared = {
-    className: cx(s.btn, variant === 'primary' && s.primary),
+    className: cx(styles.btn, variant === 'primary' && styles.primary),
     'data-inspect': 'button',
   };
   const content = (

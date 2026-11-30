@@ -1,5 +1,5 @@
 import { cx } from '@/lib/cx';
-import s from './BlockOutline.module.scss';
+import styles from './BlockOutline.module.scss';
 
 /** Outline around a block on the page, with its name on top. */
 export function BlockOutline({ box, label, visible }: { box: DOMRect | null; label?: string; visible?: boolean }) {
@@ -8,8 +8,8 @@ export function BlockOutline({ box, label, visible }: { box: DOMRect | null; lab
     : undefined;
 
   return (
-    <div className={cx(s.hl, visible && box && s.on)} style={style} aria-hidden="true">
-      {label && <div className={s.hlLabel}>{label}</div>}
+    <div className={cx(styles.hl, visible && box && styles.on)} style={style} aria-hidden="true">
+      {label && <div className={styles.hlLabel}>{label}</div>}
     </div>
   );
 }

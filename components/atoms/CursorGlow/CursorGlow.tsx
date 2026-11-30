@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { motionOk } from '@/lib/motion';
-import s from './CursorGlow.module.scss';
+import styles from './CursorGlow.module.scss';
 
 /** A soft light that follows the pointer. Only on devices with a mouse. */
 export function CursorGlow() {
@@ -19,5 +19,5 @@ export function CursorGlow() {
     return () => removeEventListener('pointermove', move);
   }, []);
 
-  return <div ref={el} className={s.glow} aria-hidden="true" />;
+  return <div ref={el} className={styles.glow} aria-hidden="true" />;
 }

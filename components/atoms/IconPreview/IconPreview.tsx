@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { IconProps } from '@/content/snippets';
-import s from './IconPreview.module.scss';
+import styles from './IconPreview.module.scss';
 
 // the colours of the source SVG, used by variant="original"
 const ORIGINAL = { from: '#FF5F6D', to: '#FFC371' };
@@ -43,7 +43,7 @@ export function IconPreview({ label, ...props }: IconProps & { label: string }) 
 
   return (
     <svg
-      className={s.icon}
+      className={styles.icon}
       viewBox="0 0 100 100"
       role="img"
       aria-label={label}
