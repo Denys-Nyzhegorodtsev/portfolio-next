@@ -1,11 +1,18 @@
 'use client';
 
+// Libraries
 import { useEffect } from 'react';
+import { inspect } from '@/lib/inspectStore';
+
+// Hooks
+import { useInspect } from '@/hooks/useInspect';
+
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
 import { KbdKey } from '@/components/atoms/KbdKey/KbdKey';
-import { useInspect } from '@/hooks/useInspect';
-import { inspect } from '@/lib/inspectStore';
+
+// Styles
 import styles from './InspectToggle.module.scss';
 
 export function InspectToggle({ label, title }: { label: string; title: string }) {

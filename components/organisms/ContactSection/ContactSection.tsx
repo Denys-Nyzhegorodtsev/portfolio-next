@@ -1,12 +1,21 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { EmailLink } from '@/components/atoms/EmailLink/EmailLink';
 import { MiniButton } from '@/components/atoms/MiniButton/MiniButton';
 import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
 import { ContactCard } from '@/components/molecules/ContactCard/ContactCard';
 import { CopyButton } from '@/components/molecules/CopyButton/CopyButton';
+
+// Content
 import { EMAIL, LINKS } from '@/content/contacts';
 import { CV_FILES } from '@/content/cv';
+
+// Types
 import type { Content } from '@/content/types';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './ContactSection.module.scss';
 
 export function ContactSection({ content: c, ui }: { content: Content['contact']; ui: Content['ui'] }) {

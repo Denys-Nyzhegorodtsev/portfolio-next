@@ -1,3 +1,4 @@
+// Styles
 import styles from './NavLink.module.scss';
 
 export function NavLink({ href, label }: { href: string; label: string }) {

@@ -1,5 +1,10 @@
-import type { Ref } from 'react';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Types
+import type { Ref } from 'react';
+
+// Styles
 import styles from './CodeView.module.scss';
 
 interface Props {

@@ -1,5 +1,10 @@
+// Components
 import { StatCard } from '@/components/molecules/StatCard/StatCard';
+
+// Types
 import type { Content } from '@/content/types';
+
+// Styles
 import styles from './HeroStats.module.scss';
 
 export function HeroStats({ stats }: { stats: Content['hero']['stats'] }) {

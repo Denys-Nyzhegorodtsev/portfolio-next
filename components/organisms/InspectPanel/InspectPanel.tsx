@@ -1,19 +1,32 @@
 'use client';
 
+// Libraries
 import { useEffect, useRef, useState } from 'react';
+import { cx } from '@/lib/cx';
+import { langLabel, langOf } from '@/lib/highlight';
+import { inspect } from '@/lib/inspectStore';
+
+// Config
+import { CURRENT } from '@/config/frameworks';
+
+// Hooks
+import { useHighlighter } from '@/hooks/useHighlighter';
+import { useInspect } from '@/hooks/useInspect';
+
+// Components
 import { BlockOutline } from '@/components/atoms/BlockOutline/BlockOutline';
 import { HintToast } from '@/components/atoms/HintToast/HintToast';
 import { CodeView } from '@/components/molecules/CodeView/CodeView';
 import { FileTab } from '@/components/molecules/FileTab/FileTab';
 import { WindowControls } from '@/components/molecules/WindowControls/WindowControls';
-import { CURRENT } from '@/config/frameworks';
-import type { Content } from '@/content/types';
-import { useHighlighter } from '@/hooks/useHighlighter';
-import { useInspect } from '@/hooks/useInspect';
+
+// Content
 import { blocks, loadSource } from '@/inspect/registry';
-import { cx } from '@/lib/cx';
-import { langLabel, langOf } from '@/lib/highlight';
-import { inspect } from '@/lib/inspectStore';
+
+// Types
+import type { Content } from '@/content/types';
+
+// Styles
 import styles from './InspectPanel.module.scss';
 
 /** Window size: normal, minimised to the title bar, or zoomed to fill the screen */

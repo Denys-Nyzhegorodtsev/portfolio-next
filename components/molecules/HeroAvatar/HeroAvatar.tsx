@@ -1,9 +1,17 @@
 'use client';
 
+// Libraries
 import { useRef } from 'react';
-import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
-import { PhotoDialog, type PhotoDialogHandle } from '@/components/molecules/PhotoDialog/PhotoDialog';
 import { cx } from '@/lib/cx';
+
+// Components
+import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
+import { PhotoDialog } from '@/components/molecules/PhotoDialog/PhotoDialog';
+
+// Types
+import type { PhotoDialogHandle } from '@/components/molecules/PhotoDialog/PhotoDialog';
+
+// Styles
 import styles from './HeroAvatar.module.scss';
 
 interface Props {

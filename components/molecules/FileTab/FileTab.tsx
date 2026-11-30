@@ -1,5 +1,10 @@
-import type { ComponentProps } from 'react';
+// Components
 import { ExtBadge } from '@/components/atoms/ExtBadge/ExtBadge';
+
+// Types
+import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './FileTab.module.scss';
 
 type Props = { name: string; selected?: boolean } & ComponentProps<'button'>;

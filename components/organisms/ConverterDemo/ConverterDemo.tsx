@@ -1,15 +1,27 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FocusEvent } from 'react';
+// Libraries
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createConverterStory } from '@/lib/converterStory';
+import { cx } from '@/lib/cx';
+import { CARET } from '@/lib/typeTo';
+
+// Hooks
+import { useHighlighter } from '@/hooks/useHighlighter';
+
+// Components
 import { CodeTab } from '@/components/atoms/CodeTab/CodeTab';
 import { IconPreview } from '@/components/atoms/IconPreview/IconPreview';
 import { StepNav } from '@/components/molecules/StepNav/StepNav';
 import { WindowBar } from '@/components/molecules/WindowBar/WindowBar';
+
+// Content
 import { FILES, STEPS } from '@/content/snippets';
-import { useHighlighter } from '@/hooks/useHighlighter';
-import { createConverterStory } from '@/lib/converterStory';
-import { cx } from '@/lib/cx';
-import { CARET } from '@/lib/typeTo';
+
+// Types
+import type { FocusEvent } from 'react';
+
+// Styles
 import styles from './ConverterDemo.module.scss';
 
 /** The SVGForce story on a loop: see lib/converterStory.ts. */

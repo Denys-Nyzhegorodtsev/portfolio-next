@@ -1,7 +1,10 @@
 'use client';
 
+// Libraries
 import { useEffect, useRef } from 'react';
 import { motionOk } from '@/lib/motion';
+
+// Styles
 import styles from './CursorGlow.module.scss';
 
 /** A soft light that follows the pointer. Only on devices with a mouse. */

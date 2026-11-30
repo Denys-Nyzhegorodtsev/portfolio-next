@@ -1,5 +1,8 @@
+// Libraries
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+// Content
 import { FILES } from '@/inspect/registry';
 
 /** Prerenders every file of the Inspect registry, and nothing else. */

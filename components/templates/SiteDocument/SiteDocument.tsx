@@ -1,6 +1,14 @@
-import type { ReactNode } from 'react';
-import { LOCALES, type Locale } from '@/config/i18n';
+// Libraries
 import { THEME_SCRIPT } from '@/lib/theme';
+
+// Config
+import { LOCALES } from '@/config/i18n';
+
+// Types
+import type { ReactNode } from 'react';
+import type { Locale } from '@/config/i18n';
+
+// Styles
 import { fontVariables } from '@/styles/fonts';
 import '@/styles/tokens.scss';
 import '@/styles/base.scss';

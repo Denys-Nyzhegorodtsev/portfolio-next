@@ -1,6 +1,11 @@
-import type { ReactNode } from 'react';
-import { SiteDocument } from '@/components/templates/SiteDocument/SiteDocument';
+// Libraries
 import { siteMetadata, siteViewport } from '@/lib/metadata';
+
+// Components
+import { SiteDocument } from '@/components/templates/SiteDocument/SiteDocument';
+
+// Types
+import type { ReactNode } from 'react';
 
 export const metadata = siteMetadata('ua');
 export const viewport = siteViewport;

@@ -1,5 +1,8 @@
-import type { PointerEvent } from 'react';
+// Libraries
 import { motionOk } from '@/lib/motion';
+
+// Types
+import type { PointerEvent } from 'react';
 
 /**
  * 3D tilt toward the pointer, plus --mx / --my CSS variables so the card can

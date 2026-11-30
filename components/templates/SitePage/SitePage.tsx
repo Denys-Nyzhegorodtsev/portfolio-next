@@ -1,3 +1,4 @@
+// Components
 import { CursorGlow } from '@/components/atoms/CursorGlow/CursorGlow';
 import { ContactSection } from '@/components/organisms/ContactSection/ContactSection';
 import { HeroSection } from '@/components/organisms/HeroSection/HeroSection';
@@ -9,8 +10,14 @@ import { SkillsSection } from '@/components/organisms/SkillsSection/SkillsSectio
 import { SvgForceSection } from '@/components/organisms/SvgForceSection/SvgForceSection';
 import { TechMarquee } from '@/components/organisms/TechMarquee/TechMarquee';
 import { WorkSection } from '@/components/organisms/WorkSection/WorkSection';
-import type { Locale } from '@/config/i18n';
+
+// Content
 import { getContent } from '@/content';
+
+// Types
+import type { Locale } from '@/config/i18n';
+
+// Styles
 import styles from './SitePage.module.scss';
 
 /** The whole page in one language. */

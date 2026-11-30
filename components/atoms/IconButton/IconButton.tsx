@@ -1,6 +1,11 @@
+// Libraries
 import Link from 'next/link';
-import type { ComponentProps } from 'react';
 import { cx } from '@/lib/cx';
+
+// Types
+import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './IconButton.module.scss';
 
 type LinkProps = { to: string } & Omit<ComponentProps<typeof Link>, 'href'>;

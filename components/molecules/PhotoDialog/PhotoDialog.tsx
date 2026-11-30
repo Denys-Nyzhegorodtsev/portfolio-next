@@ -1,12 +1,22 @@
 'use client';
 
-import { useImperativeHandle, useRef, useState, type MouseEvent, type Ref } from 'react';
+// Libraries
+import { useImperativeHandle, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CloseButton } from '@/components/atoms/CloseButton/CloseButton';
-import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
-import { useIsClient } from '@/hooks/useIsClient';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
+
+// Hooks
+import { useIsClient } from '@/hooks/useIsClient';
+
+// Components
+import { CloseButton } from '@/components/atoms/CloseButton/CloseButton';
+import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
+
+// Types
+import type { MouseEvent, Ref } from 'react';
+
+// Styles
 import styles from './PhotoDialog.module.scss';
 
 export interface PhotoDialogHandle {

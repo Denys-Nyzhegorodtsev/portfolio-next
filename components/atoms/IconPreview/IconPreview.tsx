@@ -1,5 +1,10 @@
+// Libraries
 import { useId } from 'react';
+
+// Types
 import type { IconProps } from '@/content/snippets';
+
+// Styles
 import styles from './IconPreview.module.scss';
 
 // the colours of the source SVG, used by variant="original"

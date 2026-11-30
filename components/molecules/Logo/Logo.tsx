@@ -1,6 +1,16 @@
+// Libraries
 import Link from 'next/link';
+
+// Config
+import { LOCALES } from '@/config/i18n';
+
+// Components
 import { LogoMark } from '@/components/atoms/LogoMark/LogoMark';
-import { LOCALES, type Locale } from '@/config/i18n';
+
+// Types
+import type { Locale } from '@/config/i18n';
+
+// Styles
 import styles from './Logo.module.scss';
 
 export function Logo({ locale }: { locale: Locale }) {

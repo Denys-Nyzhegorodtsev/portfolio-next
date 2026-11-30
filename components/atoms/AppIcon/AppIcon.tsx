@@ -1,4 +1,8 @@
-import { ICONS, type IconName } from '@/lib/icons';
+// Libraries
+import { ICONS } from '@/lib/icons';
+
+// Types
+import type { IconName } from '@/lib/icons';
 
 export function AppIcon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {
   return (

@@ -1,5 +1,11 @@
+// Libraries
+import { WINDOW_COLORS } from '@/lib/windowColors';
+
+// Types
 import type { ComponentProps } from 'react';
-import { WINDOW_COLORS, type WindowAction } from '@/lib/windowColors';
+import type { WindowAction } from '@/lib/windowColors';
+
+// Styles
 import styles from './WindowButton.module.scss';
 
 const GLYPHS: Record<WindowAction, string> = {

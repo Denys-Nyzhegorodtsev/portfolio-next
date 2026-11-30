@@ -1,6 +1,9 @@
 'use client';
 
+// Libraries
 import { useState } from 'react';
+
+// Components
 import { MiniButton } from '@/components/atoms/MiniButton/MiniButton';
 
 interface Props {

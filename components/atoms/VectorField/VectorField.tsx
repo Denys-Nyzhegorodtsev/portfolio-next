@@ -1,7 +1,10 @@
 'use client';
 
+// Libraries
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
+
+// Styles
 import styles from './VectorField.module.scss';
 
 /**

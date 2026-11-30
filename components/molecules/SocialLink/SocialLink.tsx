@@ -1,5 +1,10 @@
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+
+// Types
 import type { IconName } from '@/lib/icons';
+
+// Styles
 import styles from './SocialLink.module.scss';
 
 interface Props {

@@ -1,9 +1,14 @@
 'use client';
 
+// Libraries
 import { useEffect } from 'react';
+import { followSystemTheme, toggleTheme } from '@/lib/theme';
+
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
-import { followSystemTheme, toggleTheme } from '@/lib/theme';
+
+// Styles
 import styles from './ThemeSwitcher.module.scss';
 
 export function ThemeSwitcher({ label }: { label: string }) {

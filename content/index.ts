@@ -1,7 +1,10 @@
-import type { Locale } from '@/config/i18n';
+// Content
 import en from './en';
-import type { Content } from './types';
 import ua from './ua';
+
+// Types
+import type { Locale } from '@/config/i18n';
+import type { Content } from './types';
 
 const dictionaries: Record<Locale, Content> = { en, ua };
 

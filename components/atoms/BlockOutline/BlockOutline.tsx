@@ -1,4 +1,7 @@
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './BlockOutline.module.scss';
 
 /** Outline around a block on the page, with its name on top. */

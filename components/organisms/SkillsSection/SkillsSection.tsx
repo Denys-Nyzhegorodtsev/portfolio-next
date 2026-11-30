@@ -1,6 +1,11 @@
+// Components
 import { SectionHead } from '@/components/molecules/SectionHead/SectionHead';
 import { SkillCard } from '@/components/molecules/SkillCard/SkillCard';
+
+// Types
 import type { Content } from '@/content/types';
+
+// Styles
 import styles from './SkillsSection.module.scss';
 
 export function SkillsSection({ content: c }: { content: Content['skills'] }) {

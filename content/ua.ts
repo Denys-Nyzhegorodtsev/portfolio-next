@@ -1,3 +1,4 @@
+// Types
 import type { Content } from './types';
 
 const ua: Content = {

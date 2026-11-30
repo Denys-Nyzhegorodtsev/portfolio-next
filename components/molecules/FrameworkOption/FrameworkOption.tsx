@@ -1,6 +1,11 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { SoonBadge } from '@/components/atoms/SoonBadge/SoonBadge';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './FrameworkOption.module.scss';
 
 interface Props {

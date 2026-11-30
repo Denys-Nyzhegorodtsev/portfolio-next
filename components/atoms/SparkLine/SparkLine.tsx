@@ -1,3 +1,4 @@
+// Styles
 import styles from './SparkLine.module.scss';
 
 export function SparkLine({ values }: { values: number[] }) {

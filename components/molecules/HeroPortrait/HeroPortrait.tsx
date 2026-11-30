@@ -1,5 +1,8 @@
+// Components
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
+
+// Styles
 import styles from './HeroPortrait.module.scss';
 
 /** ~330 px next to the name. Hidden on narrow screens, where "1px" makes it pick

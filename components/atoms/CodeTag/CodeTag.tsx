@@ -1,3 +1,4 @@
+// Styles
 import styles from './CodeTag.module.scss';
 
 export function CodeTag({ label }: { label: string }) {

@@ -1,3 +1,7 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { MagneticButton } from '@/components/atoms/MagneticButton/MagneticButton';
 import { VectorField } from '@/components/atoms/VectorField/VectorField';
 import { CvMenu } from '@/components/molecules/CvMenu/CvMenu';
@@ -7,9 +11,14 @@ import { SourceButton } from '@/components/molecules/SourceButton/SourceButton';
 import { StatusPill } from '@/components/molecules/StatusPill/StatusPill';
 import { TypedRole } from '@/components/molecules/TypedRole/TypedRole';
 import { HeroStats } from '@/components/organisms/HeroStats/HeroStats';
+
+// Content
 import { CV_FILES } from '@/content/cv';
+
+// Types
 import type { Content } from '@/content/types';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './HeroSection.module.scss';
 
 export function HeroSection({ content: c }: { content: Content['hero'] }) {

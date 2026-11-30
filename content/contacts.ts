@@ -1,3 +1,4 @@
+// Types
 import type { IconName } from '@/lib/icons';
 
 /** Contacts and social links, shared by the contact section and the footer. */

@@ -1,8 +1,15 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { EarlierJob } from '@/components/molecules/EarlierJob/EarlierJob';
 import { ProjectCard } from '@/components/molecules/ProjectCard/ProjectCard';
 import { SectionHead } from '@/components/molecules/SectionHead/SectionHead';
+
+// Types
 import type { Content } from '@/content/types';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './WorkSection.module.scss';
 
 export function WorkSection({ content: c }: { content: Content['work'] }) {

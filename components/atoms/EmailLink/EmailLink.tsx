@@ -1,3 +1,4 @@
+// Styles
 import styles from './EmailLink.module.scss';
 
 export function EmailLink({ email }: { email: string }) {

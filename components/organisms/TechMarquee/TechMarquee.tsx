@@ -1,4 +1,7 @@
+// Components
 import { MarqueeItem } from '@/components/atoms/MarqueeItem/MarqueeItem';
+
+// Styles
 import styles from './TechMarquee.module.scss';
 
 export function TechMarquee({ items, label }: { items: string[]; label?: string }) {

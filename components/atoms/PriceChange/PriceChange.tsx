@@ -1,3 +1,4 @@
+// Styles
 import styles from './PriceChange.module.scss';
 
 /** Signed percentage: green when it grew, red when it fell. */

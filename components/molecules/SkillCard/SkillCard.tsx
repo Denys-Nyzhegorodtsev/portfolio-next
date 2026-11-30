@@ -1,6 +1,11 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { CodeTag } from '@/components/atoms/CodeTag/CodeTag';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './SkillCard.module.scss';
 
 interface Props {

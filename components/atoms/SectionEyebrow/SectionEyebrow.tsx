@@ -1,3 +1,4 @@
+// Styles
 import styles from './SectionEyebrow.module.scss';
 
 /** Small "// label" above a section title. */

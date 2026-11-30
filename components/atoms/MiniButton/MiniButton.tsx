@@ -1,5 +1,10 @@
-import type { ComponentProps } from 'react';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Types
+import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './MiniButton.module.scss';
 
 type Size = 'sm' | 'md';

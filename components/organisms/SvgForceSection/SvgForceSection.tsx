@@ -1,9 +1,16 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { CheckItem } from '@/components/atoms/CheckItem/CheckItem';
 import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
 import { ConverterDemo } from '@/components/organisms/ConverterDemo/ConverterDemo';
+
+// Types
 import type { Content } from '@/content/types';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './SvgForceSection.module.scss';
 
 export function SvgForceSection({ content: c }: { content: Content['svgforce'] }) {

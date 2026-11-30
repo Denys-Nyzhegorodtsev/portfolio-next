@@ -1,5 +1,11 @@
+// Config
+import { otherLocale } from '@/config/i18n';
+
+// Components
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
-import { otherLocale, type Locale } from '@/config/i18n';
+
+// Types
+import type { Locale } from '@/config/i18n';
 
 export function LangSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const other = otherLocale(locale);

@@ -1,10 +1,15 @@
 'use client';
 
+// Libraries
 import { useEffect, useState } from 'react';
-import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
-import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
+
+// Components
+import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
+import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
+
+// Styles
 import styles from './LiveTicker.module.scss';
 
 interface Row {

@@ -1,4 +1,7 @@
+// Libraries
 import { useId } from 'react';
+
+// Styles
 import styles from './LogoMark.module.scss';
 
 /**

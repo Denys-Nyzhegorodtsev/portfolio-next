@@ -1,9 +1,17 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+// Libraries
+import { useEffect, useId, useRef, useState } from 'react';
+import { cx } from '@/lib/cx';
+
+// Components
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { MagneticButton } from '@/components/atoms/MagneticButton/MagneticButton';
-import { cx } from '@/lib/cx';
+
+// Types
+import type { KeyboardEvent } from 'react';
+
+// Styles
 import styles from './CvMenu.module.scss';
 
 interface Props {

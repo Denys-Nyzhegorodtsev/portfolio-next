@@ -1,4 +1,7 @@
+// Components
 import { ArrowButton } from '@/components/atoms/ArrowButton/ArrowButton';
+
+// Styles
 import styles from './StepNav.module.scss';
 
 interface Props {

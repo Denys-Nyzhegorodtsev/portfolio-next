@@ -1,6 +1,9 @@
 'use client';
 
+// Hooks
 import { useTypingEffect } from '@/hooks/useTypingEffect';
+
+// Styles
 import styles from './TypedRole.module.scss';
 
 export function TypedRole({ words }: { words: string[] }) {

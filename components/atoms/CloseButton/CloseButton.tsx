@@ -1,6 +1,13 @@
-import type { ComponentProps } from 'react';
-import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Components
+import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+
+// Types
+import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './CloseButton.module.scss';
 
 export function CloseButton({ label, className, ...rest }: { label: string } & ComponentProps<'button'>) {

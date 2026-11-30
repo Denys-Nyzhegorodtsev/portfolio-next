@@ -1,4 +1,7 @@
+// Types
 import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './CodeTab.module.scss';
 
 type Props = { label: string; selected?: boolean } & ComponentProps<'button'>;

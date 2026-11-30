@@ -1,4 +1,7 @@
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './ExtBadge.module.scss';
 
 /** File extension: tsx, scss or anything else. */

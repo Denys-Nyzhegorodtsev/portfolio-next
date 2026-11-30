@@ -1,10 +1,19 @@
 'use client';
 
+// Libraries
 import { usePathname } from 'next/navigation';
-import { FrameworkOption } from '@/components/molecules/FrameworkOption/FrameworkOption';
-import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
-import { useUrlTail } from '@/hooks/useUrlTail';
 import { cx } from '@/lib/cx';
+
+// Config
+import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
+
+// Hooks
+import { useUrlTail } from '@/hooks/useUrlTail';
+
+// Components
+import { FrameworkOption } from '@/components/molecules/FrameworkOption/FrameworkOption';
+
+// Styles
 import styles from './FrameworkSwitcher.module.scss';
 
 interface Props {

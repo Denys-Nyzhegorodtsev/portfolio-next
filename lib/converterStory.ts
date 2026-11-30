@@ -1,6 +1,9 @@
-import { FILES, RAW_SVG, STEPS, usageCode } from '@/content/snippets';
+// Libraries
 import { prefersReducedMotion } from './motion';
 import { createTyper } from './typeTo';
+
+// Content
+import { FILES, RAW_SVG, STEPS, usageCode } from '@/content/snippets';
 
 export type Tab = (typeof FILES)[number]['id'];
 

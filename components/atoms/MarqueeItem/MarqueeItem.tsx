@@ -1,3 +1,4 @@
+// Styles
 import styles from './MarqueeItem.module.scss';
 
 export function MarqueeItem({ label, hidden }: { label: string; hidden?: boolean }) {

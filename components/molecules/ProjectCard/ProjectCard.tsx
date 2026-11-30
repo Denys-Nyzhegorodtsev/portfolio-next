@@ -1,10 +1,19 @@
 'use client';
 
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Hooks
+import { useTilt } from '@/hooks/useTilt';
+
+// Components
 import { PeriodLabel } from '@/components/atoms/PeriodLabel/PeriodLabel';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
+
+// Types
 import type { Project } from '@/content/types';
-import { useTilt } from '@/hooks/useTilt';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './ProjectCard.module.scss';
 
 export function ProjectCard({ project }: { project: Project }) {

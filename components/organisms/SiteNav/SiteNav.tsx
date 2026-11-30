@@ -1,11 +1,16 @@
+// Components
 import { NavLink } from '@/components/atoms/NavLink/NavLink';
 import { InspectToggle } from '@/components/molecules/InspectToggle/InspectToggle';
 import { LangSwitcher } from '@/components/molecules/LangSwitcher/LangSwitcher';
 import { Logo } from '@/components/molecules/Logo/Logo';
 import { ThemeSwitcher } from '@/components/molecules/ThemeSwitcher/ThemeSwitcher';
 import { FrameworkSwitcher } from '@/components/organisms/FrameworkSwitcher/FrameworkSwitcher';
+
+// Types
 import type { Locale } from '@/config/i18n';
 import type { Content } from '@/content/types';
+
+// Styles
 import styles from './SiteNav.module.scss';
 
 const LINKS = ['svgforce', 'work', 'skills', 'contact'] as const;

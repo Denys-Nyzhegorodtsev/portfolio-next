@@ -1,7 +1,14 @@
-import type { ReactNode } from 'react';
-import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Components
+import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+
+// Types
+import type { ReactNode } from 'react';
 import type { IconName } from '@/lib/icons';
+
+// Styles
 import styles from './ContactCard.module.scss';
 
 interface Props {

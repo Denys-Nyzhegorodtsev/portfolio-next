@@ -1,6 +1,13 @@
-import type { ComponentProps, ReactNode } from 'react';
-import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Components
+import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
+
+// Types
+import type { ComponentProps, ReactNode } from 'react';
+
+// Styles
 import styles from './MagneticButton.module.scss';
 
 type Props = {

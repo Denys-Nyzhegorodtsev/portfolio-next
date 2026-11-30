@@ -1,4 +1,7 @@
+// Components
 import { WindowButton } from '@/components/atoms/WindowButton/WindowButton';
+
+// Styles
 import styles from './WindowControls.module.scss';
 
 interface Props {

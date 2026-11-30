@@ -1,7 +1,14 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
 import { LiveTicker } from '@/components/organisms/LiveTicker/LiveTicker';
+
+// Types
 import type { Content } from '@/content/types';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './RealtimeSection.module.scss';
 
 export function RealtimeSection({ content: c }: { content: Content['realtime'] }) {

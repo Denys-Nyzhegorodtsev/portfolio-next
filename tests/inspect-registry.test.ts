@@ -1,5 +1,8 @@
+// Libraries
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+
+// Content
 import { blocks, FILES } from '@/inspect/registry';
 
 describe('Inspect registry', () => {

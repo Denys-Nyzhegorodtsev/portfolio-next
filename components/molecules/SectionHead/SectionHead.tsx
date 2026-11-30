@@ -1,5 +1,10 @@
-import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Components
+import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
+
+// Styles
 import styles from './SectionHead.module.scss';
 
 interface Props {

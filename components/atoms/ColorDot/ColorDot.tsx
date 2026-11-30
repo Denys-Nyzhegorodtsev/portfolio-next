@@ -1,5 +1,10 @@
-import type { CSSProperties } from 'react';
+// Libraries
 import { cx } from '@/lib/cx';
+
+// Types
+import type { CSSProperties } from 'react';
+
+// Styles
 import styles from './ColorDot.module.scss';
 
 interface Props {

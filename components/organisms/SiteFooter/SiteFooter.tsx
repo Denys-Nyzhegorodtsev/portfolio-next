@@ -1,11 +1,20 @@
+// Libraries
 import { cacheLife } from 'next/cache';
+
+// Components
 import { FooterColumn } from '@/components/molecules/FooterColumn/FooterColumn';
 import { Logo } from '@/components/molecules/Logo/Logo';
 import { SocialLink } from '@/components/molecules/SocialLink/SocialLink';
 import { FrameworkSwitcher } from '@/components/organisms/FrameworkSwitcher/FrameworkSwitcher';
-import type { Locale } from '@/config/i18n';
+
+// Content
 import { EMAIL, LINKS } from '@/content/contacts';
+
+// Types
+import type { Locale } from '@/config/i18n';
 import type { Content } from '@/content/types';
+
+// Styles
 import styles from './SiteFooter.module.scss';
 
 /** Cached, so the page stays static and is rebuilt once in a while. */

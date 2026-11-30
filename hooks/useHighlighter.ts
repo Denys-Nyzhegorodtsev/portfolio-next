@@ -1,5 +1,9 @@
+// Libraries
 import { useCallback, useEffect, useState } from 'react';
-import { highlight, loadPrism, type Lang, type PrismInstance } from '@/lib/highlight';
+import { highlight, loadPrism } from '@/lib/highlight';
+
+// Types
+import type { Lang, PrismInstance } from '@/lib/highlight';
 
 /** highlight() that loads Prism when `enabled` and re-renders once it is ready. */
 export function useHighlighter(enabled = true) {

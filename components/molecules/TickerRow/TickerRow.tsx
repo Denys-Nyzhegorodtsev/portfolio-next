@@ -1,6 +1,11 @@
+// Libraries
+import { cx } from '@/lib/cx';
+
+// Components
 import { PriceChange } from '@/components/atoms/PriceChange/PriceChange';
 import { SparkLine } from '@/components/atoms/SparkLine/SparkLine';
-import { cx } from '@/lib/cx';
+
+// Styles
 import styles from './TickerRow.module.scss';
 
 interface Props {

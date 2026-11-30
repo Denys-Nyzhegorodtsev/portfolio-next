@@ -1,4 +1,7 @@
+// Types
 import type { ComponentProps } from 'react';
+
+// Styles
 import styles from './ArrowButton.module.scss';
 
 type Props = { direction: 'prev' | 'next'; label: string } & ComponentProps<'button'>;

@@ -1,5 +1,10 @@
-import type { ReactNode } from 'react';
+// Components
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
+
+// Types
+import type { ReactNode } from 'react';
+
+// Styles
 import styles from './StatusPill.module.scss';
 
 export function StatusPill({ color = 'var(--up)', children }: { color?: string; children: ReactNode }) {
