@@ -7,15 +7,14 @@ import { ThemeSwitcher } from '@/components/molecules/ThemeSwitcher/ThemeSwitche
 import { FrameworkSwitcher } from '@/components/organisms/FrameworkSwitcher/FrameworkSwitcher';
 
 // Types
-import type { Locale } from '@/config/i18n';
-import type { Content } from '@/content/types';
+import type { SiteNavProps } from './SiteNav.types';
 
 // Styles
 import styles from './SiteNav.module.scss';
 
 const LINKS = ['svgforce', 'work', 'skills', 'contact'] as const;
 
-export function SiteNav({ locale, content: c }: { locale: Locale; content: Content }) {
+export function SiteNav({ locale, content: c }: SiteNavProps) {
   return (
     <header className={styles.nav} data-inspect="nav">
       <div className="wrap">

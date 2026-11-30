@@ -11,8 +11,7 @@ import { FrameworkSwitcher } from '@/components/organisms/FrameworkSwitcher/Fram
 import { EMAIL, LINKS } from '@/content/contacts';
 
 // Types
-import type { Locale } from '@/config/i18n';
-import type { Content } from '@/content/types';
+import type { SiteFooterProps } from './SiteFooter.types';
 
 // Styles
 import styles from './SiteFooter.module.scss';
@@ -24,7 +23,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function SiteFooter({ locale, content: c }: { locale: Locale; content: Content }) {
+export async function SiteFooter({ locale, content: c }: SiteFooterProps) {
   const year = await currentYear();
 
   return (

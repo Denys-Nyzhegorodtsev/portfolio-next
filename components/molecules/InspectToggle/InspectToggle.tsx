@@ -12,10 +12,13 @@ import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
 import { KbdKey } from '@/components/atoms/KbdKey/KbdKey';
 
+// Types
+import type { InspectToggleProps } from './InspectToggle.types';
+
 // Styles
 import styles from './InspectToggle.module.scss';
 
-export function InspectToggle({ label, title }: { label: string; title: string }) {
+export function InspectToggle({ label, title }: InspectToggleProps) {
   const { on } = useInspect();
 
   // "I" toggles Inspect mode, Esc leaves it

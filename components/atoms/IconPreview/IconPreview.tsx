@@ -3,6 +3,7 @@ import { useId } from 'react';
 
 // Types
 import type { IconProps } from '@/content/snippets';
+import type { IconPreviewProps } from './IconPreview.types';
 
 // Styles
 import styles from './IconPreview.module.scss';
@@ -24,7 +25,7 @@ function paintOf(p: IconProps) {
  * Renders the demo heart the way an SVGForce <Icon> would with these props,
  * so the preview changes as the code in ConverterDemo changes.
  */
-export function IconPreview({ label, ...props }: IconProps & { label: string }) {
+export function IconPreview({ label, ...props }: IconPreviewProps) {
   const id = `heart-${useId()}`;
   const paint = paintOf(props);
 

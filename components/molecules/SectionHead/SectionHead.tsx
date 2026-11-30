@@ -4,17 +4,13 @@ import { cx } from '@/lib/cx';
 // Components
 import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow';
 
+// Types
+import type { SectionHeadProps } from './SectionHead.types';
+
 // Styles
 import styles from './SectionHead.module.scss';
 
-interface Props {
-  eyebrow: string;
-  title: string;
-  text?: string;
-  className?: string;
-}
-
-export function SectionHead({ eyebrow, title, text, className }: Props) {
+export function SectionHead({ eyebrow, title, text, className }: SectionHeadProps) {
   return (
     <div className={cx(styles.head, className)}>
       <SectionEyebrow text={eyebrow} />

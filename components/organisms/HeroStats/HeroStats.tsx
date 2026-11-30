@@ -2,12 +2,12 @@
 import { StatCard } from '@/components/molecules/StatCard/StatCard';
 
 // Types
-import type { Content } from '@/content/types';
+import type { HeroStatsProps } from './HeroStats.types';
 
 // Styles
 import styles from './HeroStats.module.scss';
 
-export function HeroStats({ stats }: { stats: Content['hero']['stats'] }) {
+export function HeroStats({ stats }: HeroStatsProps) {
   return (
     <div className={styles.stats} data-inspect="stats">
       {stats.map((stat) => (

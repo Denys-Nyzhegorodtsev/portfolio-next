@@ -2,9 +2,9 @@
 import { ICONS } from '@/lib/icons';
 
 // Types
-import type { IconName } from '@/lib/icons';
+import type { AppIconProps } from './AppIcon.types';
 
-export function AppIcon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {
+export function AppIcon({ name, size = 18, className }: AppIconProps) {
   return (
     <svg
       className={className}

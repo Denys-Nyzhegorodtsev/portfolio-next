@@ -13,17 +13,13 @@ import { useUrlTail } from '@/hooks/useUrlTail';
 // Components
 import { FrameworkOption } from '@/components/molecules/FrameworkOption/FrameworkOption';
 
+// Types
+import type { FrameworkSwitcherProps } from './FrameworkSwitcher.types';
+
 // Styles
 import styles from './FrameworkSwitcher.module.scss';
 
-interface Props {
-  label: string;
-  soonLabel: string;
-  hereLabel: string;
-  className?: string;
-}
-
-export function FrameworkSwitcher({ label, soonLabel, hereLabel, className }: Props) {
+export function FrameworkSwitcher({ label, soonLabel, hereLabel, className }: FrameworkSwitcherProps) {
   // links to another build keep the language and the section
   const path = usePathname() + useUrlTail();
 

@@ -5,26 +5,13 @@ import { cx } from '@/lib/cx';
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 
 // Types
-import type { ReactNode } from 'react';
-import type { IconName } from '@/lib/icons';
+import type { ContactCardProps } from './ContactCard.types';
 
 // Styles
 import styles from './ContactCard.module.scss';
 
-interface Props {
-  icon: IconName;
-  label: string;
-  value: ReactNode;
-  /** Makes the whole card a link that opens in a new tab */
-  href?: string;
-  /** Spans the whole row */
-  wide?: boolean;
-  /** Buttons on the right */
-  action?: ReactNode;
-}
-
 /** Icon, label and value in a bordered row. */
-export function ContactCard({ icon, label, value, href, wide, action }: Props) {
+export function ContactCard({ icon, label, value, href, wide, action }: ContactCardProps) {
   const className = cx(styles.card, wide && styles.wide);
   const content = (
     <>

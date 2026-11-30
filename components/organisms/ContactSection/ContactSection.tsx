@@ -13,12 +13,12 @@ import { EMAIL, LINKS } from '@/content/contacts';
 import { CV_FILES } from '@/content/cv';
 
 // Types
-import type { Content } from '@/content/types';
+import type { ContactSectionProps } from './ContactSection.types';
 
 // Styles
 import styles from './ContactSection.module.scss';
 
-export function ContactSection({ content: c, ui }: { content: Content['contact']; ui: Content['ui'] }) {
+export function ContactSection({ content: c, ui }: ContactSectionProps) {
   return (
     <section id="contact" className="flush">
       <div className="wrap">

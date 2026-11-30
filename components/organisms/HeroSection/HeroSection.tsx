@@ -16,12 +16,12 @@ import { HeroStats } from '@/components/organisms/HeroStats/HeroStats';
 import { CV_FILES } from '@/content/cv';
 
 // Types
-import type { Content } from '@/content/types';
+import type { HeroSectionProps } from './HeroSection.types';
 
 // Styles
 import styles from './HeroSection.module.scss';
 
-export function HeroSection({ content: c }: { content: Content['hero'] }) {
+export function HeroSection({ content: c }: HeroSectionProps) {
   return (
     <section className={styles.hero} data-inspect="hero">
       {/* canvas of ticks that bends around the cursor */}

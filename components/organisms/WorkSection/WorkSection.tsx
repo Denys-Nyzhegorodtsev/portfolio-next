@@ -7,12 +7,12 @@ import { ProjectCard } from '@/components/molecules/ProjectCard/ProjectCard';
 import { SectionHead } from '@/components/molecules/SectionHead/SectionHead';
 
 // Types
-import type { Content } from '@/content/types';
+import type { WorkSectionProps } from './WorkSection.types';
 
 // Styles
 import styles from './WorkSection.module.scss';
 
-export function WorkSection({ content: c }: { content: Content['work'] }) {
+export function WorkSection({ content: c }: WorkSectionProps) {
   return (
     <section id="work" className="flush">
       <div className="wrap">

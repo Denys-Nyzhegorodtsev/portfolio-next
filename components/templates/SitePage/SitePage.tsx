@@ -15,13 +15,13 @@ import { WorkSection } from '@/components/organisms/WorkSection/WorkSection';
 import { getContent } from '@/content';
 
 // Types
-import type { Locale } from '@/config/i18n';
+import type { SitePageProps } from './SitePage.types';
 
 // Styles
 import styles from './SitePage.module.scss';
 
 /** The whole page in one language. */
-export function SitePage({ locale }: { locale: Locale }) {
+export function SitePage({ locale }: SitePageProps) {
   const c = getContent(locale);
 
   return (

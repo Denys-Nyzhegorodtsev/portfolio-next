@@ -6,12 +6,12 @@ import { SectionEyebrow } from '@/components/atoms/SectionEyebrow/SectionEyebrow
 import { LiveTicker } from '@/components/organisms/LiveTicker/LiveTicker';
 
 // Types
-import type { Content } from '@/content/types';
+import type { RealtimeSectionProps } from './RealtimeSection.types';
 
 // Styles
 import styles from './RealtimeSection.module.scss';
 
-export function RealtimeSection({ content: c }: { content: Content['realtime'] }) {
+export function RealtimeSection({ content: c }: RealtimeSectionProps) {
   return (
     <section className="flush">
       <div className={cx('wrap', styles.rt)}>

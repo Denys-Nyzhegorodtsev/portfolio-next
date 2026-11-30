@@ -24,13 +24,10 @@ import { WindowControls } from '@/components/molecules/WindowControls/WindowCont
 import { blocks, loadSource } from '@/inspect/registry';
 
 // Types
-import type { Content } from '@/content/types';
+import type { InspectPanelProps, InspectPanelSize } from './InspectPanel.types';
 
 // Styles
 import styles from './InspectPanel.module.scss';
-
-/** Window size: normal, minimised to the title bar, or zoomed to fill the screen */
-type Size = 'normal' | 'min' | 'max';
 
 const fileName = (f: string) => f.split('/').pop()!;
 
@@ -45,7 +42,7 @@ const sameBox = (a: DOMRect | null, b: DOMRect | null) =>
  * and opens its real source files, loaded from inspect/registry.ts. A click
  * pins the block so the panel can be scrolled; Esc or the toolbar leaves.
  */
-export function InspectPanel({ ui }: { ui: Content['ui'] }) {
+export function InspectPanel({ ui }: InspectPanelProps) {
   const { on, current, pinned } = useInspect();
   const highlight = useHighlighter(on);
 
@@ -58,7 +55,7 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
   const [source, setSource] = useState('');
   const [hintOver, setHintOver] = useState(false);
   const [box, setBox] = useState<DOMRect | null>(null);
-  const [size, setSize] = useState<Size>('normal');
+  const [size, setSize] = useState<InspectPanelSize>('normal');
 
   const block = current ? blocks[current] : null;
   // another block starts from its first file
@@ -146,7 +143,7 @@ export function InspectPanel({ ui }: { ui: Content['ui'] }) {
     };
   }, [on, file]);
 
-  const toggleSize = (v: Size) => setSize(size === v ? 'normal' : v);
+  const toggleSize = (v: InspectPanelSize) => setSize(size === v ? 'normal' : v);
 
   return (
     <div>

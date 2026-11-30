@@ -5,20 +5,12 @@ import { cx } from '@/lib/cx';
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 
 // Types
-import type { ComponentProps, ReactNode } from 'react';
+import type { MagneticButtonProps } from './MagneticButton.types';
 
 // Styles
 import styles from './MagneticButton.module.scss';
 
-type Props = {
-  /** Makes it a link */
-  href?: string;
-  variant?: 'primary' | 'ghost';
-  external?: boolean;
-  children: ReactNode;
-} & Omit<ComponentProps<'button'>, 'type' | 'className'>;
-
-export function MagneticButton({ href, variant = 'ghost', external, children, ...rest }: Props) {
+export function MagneticButton({ href, variant = 'ghost', external, children, ...rest }: MagneticButtonProps) {
   const shared = {
     className: cx(styles.btn, variant === 'primary' && styles.primary),
     'data-inspect': 'button',

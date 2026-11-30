@@ -20,12 +20,13 @@ import { FILES, STEPS } from '@/content/snippets';
 
 // Types
 import type { FocusEvent } from 'react';
+import type { ConverterDemoProps } from './ConverterDemo.types';
 
 // Styles
 import styles from './ConverterDemo.module.scss';
 
 /** The SVGForce story on a loop: see lib/converterStory.ts. */
-export function ConverterDemo({ previewLabel, className }: { previewLabel: string; className?: string }) {
+export function ConverterDemo({ previewLabel, className }: ConverterDemoProps) {
   const [story] = useState(createConverterStory);
   const { tab, stepIndex, code } = useSyncExternalStore(story.subscribe, story.get, story.get);
   const pre = useRef<HTMLPreElement>(null);

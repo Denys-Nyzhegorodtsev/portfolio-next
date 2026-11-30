@@ -3,10 +3,13 @@
 // Hooks
 import { useTypingEffect } from '@/hooks/useTypingEffect';
 
+// Types
+import type { TypedRoleProps } from './TypedRole.types';
+
 // Styles
 import styles from './TypedRole.module.scss';
 
-export function TypedRole({ words }: { words: string[] }) {
+export function TypedRole({ words }: TypedRoleProps) {
   const text = useTypingEffect(words);
 
   return (

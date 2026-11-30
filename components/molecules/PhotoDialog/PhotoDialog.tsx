@@ -14,23 +14,14 @@ import { CloseButton } from '@/components/atoms/CloseButton/CloseButton';
 import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
 
 // Types
-import type { MouseEvent, Ref } from 'react';
+import type { MouseEvent } from 'react';
+import type { PhotoDialogProps } from './PhotoDialog.types';
 
 // Styles
 import styles from './PhotoDialog.module.scss';
 
-export interface PhotoDialogHandle {
-  open: () => void;
-}
-
-interface Props {
-  alt: string;
-  close: string;
-  ref?: Ref<PhotoDialogHandle>;
-}
-
 /** The photo in a native <dialog>: focus trap, Esc and the top layer for free. */
-export function PhotoDialog({ alt, close, ref }: Props) {
+export function PhotoDialog({ alt, close, ref }: PhotoDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
   const isClient = useIsClient();

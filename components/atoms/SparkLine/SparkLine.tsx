@@ -1,7 +1,10 @@
+// Types
+import type { SparkLineProps } from './SparkLine.types';
+
 // Styles
 import styles from './SparkLine.module.scss';
 
-export function SparkLine({ values }: { values: number[] }) {
+export function SparkLine({ values }: SparkLineProps) {
   const up = values.at(-1)! >= values[0];
 
   // scale the series into a 70 × 22 box with 1px padding

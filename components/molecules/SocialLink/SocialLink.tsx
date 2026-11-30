@@ -2,20 +2,12 @@
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 
 // Types
-import type { IconName } from '@/lib/icons';
+import type { SocialLinkProps } from './SocialLink.types';
 
 // Styles
 import styles from './SocialLink.module.scss';
 
-interface Props {
-  icon: IconName;
-  label: string;
-  href: string;
-  title?: string;
-  external?: boolean;
-}
-
-export function SocialLink({ icon, label, href, title, external }: Props) {
+export function SocialLink({ icon, label, href, title, external }: SocialLinkProps) {
   return (
     <a
       className={styles.social}

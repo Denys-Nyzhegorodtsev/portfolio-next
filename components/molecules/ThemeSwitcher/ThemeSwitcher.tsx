@@ -8,10 +8,13 @@ import { followSystemTheme, toggleTheme } from '@/lib/theme';
 import { AppIcon } from '@/components/atoms/AppIcon/AppIcon';
 import { IconButton } from '@/components/atoms/IconButton/IconButton';
 
+// Types
+import type { ThemeSwitcherProps } from './ThemeSwitcher.types';
+
 // Styles
 import styles from './ThemeSwitcher.module.scss';
 
-export function ThemeSwitcher({ label }: { label: string }) {
+export function ThemeSwitcher({ label }: ThemeSwitcherProps) {
   useEffect(followSystemTheme, []);
 
   return (

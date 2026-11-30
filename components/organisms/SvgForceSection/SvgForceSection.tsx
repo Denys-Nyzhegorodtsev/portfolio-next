@@ -8,12 +8,12 @@ import { ChipList } from '@/components/molecules/ChipList/ChipList';
 import { ConverterDemo } from '@/components/organisms/ConverterDemo/ConverterDemo';
 
 // Types
-import type { Content } from '@/content/types';
+import type { SvgForceSectionProps } from './SvgForceSection.types';
 
 // Styles
 import styles from './SvgForceSection.module.scss';
 
-export function SvgForceSection({ content: c }: { content: Content['svgforce'] }) {
+export function SvgForceSection({ content: c }: SvgForceSectionProps) {
   return (
     <section id="svgforce">
       <div className={cx('wrap', styles.feature)}>

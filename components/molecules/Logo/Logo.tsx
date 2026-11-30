@@ -8,12 +8,12 @@ import { LOCALES } from '@/config/i18n';
 import { LogoMark } from '@/components/atoms/LogoMark/LogoMark';
 
 // Types
-import type { Locale } from '@/config/i18n';
+import type { LogoProps } from './Logo.types';
 
 // Styles
 import styles from './Logo.module.scss';
 
-export function Logo({ locale }: { locale: Locale }) {
+export function Logo({ locale }: LogoProps) {
   return (
     <Link className={styles.logo} href={LOCALES[locale].path} aria-label="Denys Nyzhehorodtsev, home">
       <LogoMark />

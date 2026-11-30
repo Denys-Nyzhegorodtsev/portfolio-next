@@ -9,24 +9,18 @@ import { PhotoPicture } from '@/components/atoms/PhotoPicture/PhotoPicture';
 import { PhotoDialog } from '@/components/molecules/PhotoDialog/PhotoDialog';
 
 // Types
-import type { PhotoDialogHandle } from '@/components/molecules/PhotoDialog/PhotoDialog';
+import type { PhotoDialogHandle } from '@/components/molecules/PhotoDialog/PhotoDialog.types';
+import type { HeroAvatarProps } from './HeroAvatar.types';
 
 // Styles
 import styles from './HeroAvatar.module.scss';
-
-interface Props {
-  alt: string;
-  show: string;
-  close: string;
-  className?: string;
-}
 
 /**
  * On narrow screens the big portrait would push the name down, so the hero
  * shows a small round avatar next to the first name instead. Tapping it opens
  * the photo.
  */
-export function HeroAvatar({ alt, show, close, className }: Props) {
+export function HeroAvatar({ alt, show, close, className }: HeroAvatarProps) {
   const dialog = useRef<PhotoDialogHandle>(null);
 
   return (

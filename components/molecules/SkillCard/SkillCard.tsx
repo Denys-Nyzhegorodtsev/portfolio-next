@@ -5,17 +5,13 @@ import { cx } from '@/lib/cx';
 import { CodeTag } from '@/components/atoms/CodeTag/CodeTag';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
 
+// Types
+import type { SkillCardProps } from './SkillCard.types';
+
 // Styles
 import styles from './SkillCard.module.scss';
 
-interface Props {
-  title: string;
-  tag: string;
-  items: string[];
-  className?: string;
-}
-
-export function SkillCard({ title, tag, items, className }: Props) {
+export function SkillCard({ title, tag, items, className }: SkillCardProps) {
   return (
     <div className={cx(styles.skill, className)}>
       <h3 className={styles.title}>

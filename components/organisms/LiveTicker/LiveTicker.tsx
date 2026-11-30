@@ -9,17 +9,11 @@ import { prefersReducedMotion } from '@/lib/motion';
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { TickerRow } from '@/components/molecules/TickerRow/TickerRow';
 
+// Types
+import type { LiveTickerProps, LiveTickerRow } from './LiveTicker.types';
+
 // Styles
 import styles from './LiveTicker.module.scss';
-
-interface Row {
-  pair: string;
-  price: number;
-  open: number;
-  history: number[];
-  flash: 'up' | 'down' | null;
-  flashKey: number;
-}
 
 const SEED: [string, number][] = [
   ['BTC/USDT', 96420],
@@ -29,7 +23,7 @@ const SEED: [string, number][] = [
   ['XRP/USDT', 1.4231],
 ];
 
-const START: Row[] = SEED.map(([pair, v]) => ({
+const START: LiveTickerRow[] = SEED.map(([pair, v]) => ({
   pair,
   price: v,
   open: v,
@@ -39,7 +33,7 @@ const START: Row[] = SEED.map(([pair, v]) => ({
 }));
 
 /** The row after one price change of `factor`. */
-function tick(row: Row, factor: number): Row {
+function tick(row: LiveTickerRow, factor: number): LiveTickerRow {
   const price = row.price * factor;
   return {
     ...row,
@@ -50,19 +44,12 @@ function tick(row: Row, factor: number): Row {
   };
 }
 
-interface Props {
-  connected: string;
-  head: string[];
-  note: string;
-  className?: string;
-}
-
 /**
  * A fake price stream. In production this would be a WebSocket; here a timer
  * pushes a tick to one row every 1.6–3 s (never the same row twice in a row),
  * calm enough to read. Re-keying the row on each tick restarts its flash.
  */
-export function LiveTicker({ connected, head, note, className }: Props) {
+export function LiveTicker({ connected, head, note, className }: LiveTickerProps) {
   const [rows, setRows] = useState(START);
   const [rate, setRate] = useState(0);
 

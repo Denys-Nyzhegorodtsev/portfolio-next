@@ -5,23 +5,14 @@ import { cx } from '@/lib/cx';
 import { ColorDot } from '@/components/atoms/ColorDot/ColorDot';
 import { SoonBadge } from '@/components/atoms/SoonBadge/SoonBadge';
 
+// Types
+import type { FrameworkOptionProps } from './FrameworkOption.types';
+
 // Styles
 import styles from './FrameworkOption.module.scss';
 
-interface Props {
-  label: string;
-  /** Brand colour of the dot */
-  color: string;
-  /** This build */
-  active?: boolean;
-  /** Where the other build lives; without it the button says "soon" */
-  href?: string;
-  soonLabel: string;
-  title?: string;
-}
-
 /** One button of the framework switcher: this build, a link, or "soon". */
-export function FrameworkOption({ label, color, active, href, soonLabel, title }: Props) {
+export function FrameworkOption({ label, color, active, href, soonLabel, title }: FrameworkOptionProps) {
   const soon = !active && !href;
   const Tag = href ? 'a' : 'span';
 

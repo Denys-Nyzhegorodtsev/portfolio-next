@@ -1,7 +1,10 @@
+// Types
+import type { EmailLinkProps } from './EmailLink.types';
+
 // Styles
 import styles from './EmailLink.module.scss';
 
-export function EmailLink({ email }: { email: string }) {
+export function EmailLink({ email }: EmailLinkProps) {
   const [user, domain] = email.split('@');
 
   // if it must wrap (very narrow phones), wrap after the @

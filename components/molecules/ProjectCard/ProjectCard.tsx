@@ -11,12 +11,12 @@ import { PeriodLabel } from '@/components/atoms/PeriodLabel/PeriodLabel';
 import { ChipList } from '@/components/molecules/ChipList/ChipList';
 
 // Types
-import type { Project } from '@/content/types';
+import type { ProjectCardProps } from './ProjectCard.types';
 
 // Styles
 import styles from './ProjectCard.module.scss';
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const tilt = useTilt({ max: 6 });
 
   return (

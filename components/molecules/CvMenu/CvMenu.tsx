@@ -10,17 +10,13 @@ import { MagneticButton } from '@/components/atoms/MagneticButton/MagneticButton
 
 // Types
 import type { KeyboardEvent } from 'react';
+import type { CvMenuProps } from './CvMenu.types';
 
 // Styles
 import styles from './CvMenu.module.scss';
 
-interface Props {
-  label: string;
-  files: readonly { label: string; href: string; download: string }[];
-}
-
 /** One "Download CV" button that opens a short list of the CVs to pick from. */
-export function CvMenu({ label, files }: Props) {
+export function CvMenu({ label, files }: CvMenuProps) {
   const [isOpen, setOpen] = useState(false);
   const listId = useId();
   const root = useRef<HTMLDivElement>(null);

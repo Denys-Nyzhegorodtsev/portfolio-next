@@ -2,8 +2,8 @@
 import { WINDOW_COLORS } from '@/lib/windowColors';
 
 // Types
-import type { ComponentProps } from 'react';
 import type { WindowAction } from '@/lib/windowColors';
+import type { WindowButtonProps } from './WindowButton.types';
 
 // Styles
 import styles from './WindowButton.module.scss';
@@ -14,9 +14,7 @@ const GLYPHS: Record<WindowAction, string> = {
   max: 'M5 2.5v5M2.5 5h5',
 };
 
-type Props = { action: WindowAction; label: string } & ComponentProps<'button'>;
-
-export function WindowButton({ action, label, ...rest }: Props) {
+export function WindowButton({ action, label, ...rest }: WindowButtonProps) {
   return (
     <button
       type="button"
