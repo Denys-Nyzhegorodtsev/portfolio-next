@@ -7,9 +7,6 @@ import { cx } from '@/lib/cx';
 // Config
 import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
 
-// Hooks
-import { useUrlTail } from '@/hooks/useUrlTail';
-
 // Components
 import { FrameworkOption } from '@/components/molecules/FrameworkOption/FrameworkOption';
 
@@ -20,8 +17,8 @@ import type { FrameworkSwitcherProps } from './FrameworkSwitcher.types';
 import styles from './FrameworkSwitcher.module.scss';
 
 export function FrameworkSwitcher({ label, soonLabel, hereLabel, className }: FrameworkSwitcherProps) {
-  // links to another build keep the language and the section
-  const path = usePathname() + useUrlTail();
+  // links to another build keep the language, but not the section
+  const path = usePathname();
 
   return (
     <div className={cx(styles.fw, className)} role="group" aria-label={label} data-inspect="framework">
