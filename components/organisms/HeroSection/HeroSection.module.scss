@@ -38,10 +38,12 @@
   letter-spacing: -0.045em;
 }
 
-// each line slides up from behind a mask
+// each line slides up from behind a mask; it cuts only vertically, so a surname
+// a bit wider than its column stays whole
 .line {
   display: block;
-  overflow: hidden;
+  overflow-x: visible;
+  overflow-y: clip;
   padding-bottom: 0.06em;
 
   // only the name itself: the avatar next to it has its own display and animation
@@ -73,6 +75,11 @@
 
 // on phones the surname leaves no room there: the right edge of the first name's line
 @media (max-width: 480px) {
+  // the surname is up to 7.35em wide and has to fit between the 16 px gutters
+  .title {
+    font-size: min(var(--step-4), (100vw - 32px) / 7.35);
+  }
+
   .first {
     display: flex;
     align-items: center;
@@ -86,6 +93,9 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  // the negative letter spacing pulls the box off the last letter: paint it whole
+  padding-right: 0.06em;
+  margin-right: -0.06em;
   animation:
     rise 1s 0.12s var(--ease-out) both,
     shimmer 8s 1.2s ease-in-out infinite alternate !important;
