@@ -19,7 +19,7 @@ export function SvgForceSection({ content: c }: SvgForceSectionProps) {
       <div className={cx('wrap', styles.feature)}>
         <div className="reveal" data-inspect="svgforce">
           <SectionEyebrow text={c.eyebrow} />
-          <h3>{c.title}</h3>
+          <h2>{c.title}</h2>
           <p>{c.text}</p>
           <ul className={styles.checks}>
             {c.checks.map((item) => (
