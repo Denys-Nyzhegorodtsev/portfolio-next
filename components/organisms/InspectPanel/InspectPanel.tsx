@@ -159,7 +159,9 @@ export function InspectPanel({ ui }: InspectPanelProps) {
         ref={ide}
         className={cx(styles.ide, styles[size], on && block && styles.on)}
         role="dialog"
-        aria-label={block ? `${block.name} source` : undefined}
+        aria-label={block ? `${block.name} source` : ui.inspect}
+        // closed, it is only transparent: keep it out of the tab order and the accessibility tree
+        inert={!on || !block}
         data-inspect="inspect"
       >
         {block && current && (
